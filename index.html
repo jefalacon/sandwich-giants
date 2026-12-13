@@ -152,6 +152,8 @@ summary::-webkit-details-marker{display:none}
 .lg h3{font-size:20px}
 .lg span{font-size:13px;color:var(--mute)}
 .ring{width:46px;height:46px;flex:none}
+.chev{flex:none;width:40px;height:40px;border-radius:50%;background:#0b1a2e;display:grid;place-items:center;transition:transform .2s}
+details[open] .chev{transform:rotate(180deg)}
 .legb{padding:0 16px 16px}
 .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#1a1300;font-weight:700;text-decoration:none;margin:0 0 10px}
 .stop{border-top:1px solid var(--line);padding:10px 0}
@@ -255,8 +257,8 @@ const ring=(d,t)=>{const r=19,c=2*Math.PI*r;return `<svg class="ring" viewBox="0
 function renderLegs(){const open=[...document.querySelectorAll('details.leg')].map(d=>d.open);
  const firstOpen=LEGS.findIndex((l,i)=>!ALL.filter(g=>g.leg===i).every(g=>st.f[g.n]));
  document.getElementById('legs').innerHTML=LEGS.map((l,i)=>{const gs=ALL.filter(g=>g.leg===i),d=gs.filter(g=>st.f[g.n]).length;
-  const isOpen=open.length?open[i]:i===firstOpen;
-  return `<details class="leg" ${isOpen?'open':''}><summary>${ring(d,gs.length)}<div class="lg"><h3>Drive ${i+1}: ${esc(l.t)}</h3><span>${gs.length} Giants</span></div></summary><div class="legb"><a class="go" href="${esc(legUrl(i))}" target="_blank" rel="noopener">Open Drive ${i+1} in Google Maps</a>${l.s.map(s=>`<div class="stop"><p><b>${esc(s.n)}</b> · ${esc(s.w)}</p><div class="gs">${s.g.map(g=>`<button class="g ${st.f[g[0]]?'on':''}" data-n="${g[0]}" aria-pressed="${!!st.f[g[0]]}"><small>#${g[0]}</small>${esc(g[1])}</button>`).join('')}</div></div>`).join('')}</div></details>`}).join('')}
+  const isOpen=open.length?open[i]:false;
+  return `<details class="leg" ${isOpen?'open':''}><summary>${ring(d,gs.length)}<div class="lg"><h3>Drive ${i+1}: ${esc(l.t)}</h3><span>${gs.length} Giants</span></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="#ffc94d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary><div class="legb"><a class="go" href="${esc(legUrl(i))}" target="_blank" rel="noopener">Open Drive ${i+1} in Google Maps</a>${l.s.map(s=>`<div class="stop"><p><b>${esc(s.n)}</b> · ${esc(s.w)}</p><div class="gs">${s.g.map(g=>`<button class="g ${st.f[g[0]]?'on':''}" data-n="${g[0]}" aria-pressed="${!!st.f[g[0]]}"><small>#${g[0]}</small>${esc(g[1])}</button>`).join('')}</div></div>`).join('')}</div></details>`}).join('')}
 function drawString(){const svg=document.getElementById('str'),W=svg.clientWidth||600,H=170;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const rows=W<520?4:2,per=Math.ceil(TOTAL/rows),cols=['#ff6b5a','#ffc94d','#7fd99a','#8fd3ff','#ffffff'];let o='';
  const rh=H/rows;for(let r=0;r<rows;r++){const y0=rh*r+10;let p=`M0 ${y0}`;for(let k=0;k<=per;k++){const x=k*W/per;p+=` Q${x+W/per/2} ${y0+rh*0.42} ${x+W/per} ${y0}`}o+=`<path d="${p}" fill="none" stroke="#3a516f" stroke-width="1.5"/>`}
