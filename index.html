@@ -163,7 +163,7 @@ summary::-webkit-details-marker{display:none}
 .g small{opacity:.7;font-weight:400;margin-inline-end:4px}
 </style>
 <section><div class="w"><h2>The route</h2>
-<p class="mute" style="margin:0 0 6px">Six legs, each one opens in Google Maps and ends where the next begins. Leg 1 starts from wherever you are. Tap a Giant when you see it lit up.</p>
+<p class="mute" style="margin:0 0 6px">Two drives cover all 65 Giants. Each opens in Google Maps with directions; it stops only where you have to turn off the main road, and the rest of the Giants line the roads in between. Drive 1 starts from wherever you are and Drive 2 starts where Drive 1 ends. Tap a Giant when you see it lit up.</p>
 <div id="legs"></div></div></section>
 
 <style>
@@ -188,7 +188,7 @@ footer{padding:10px 0 44px;font-size:14px;color:var(--mute)}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 </style>
 <section><div class="w"><h2>Settings</h2>
-<div class="set"><p>Finish at your own front door: add your address and the last leg will end there. It stays on this device only.</p>
+<div class="set"><p>Add your home address and you'll get a button for the drive home after the last Giant. It stays on this device only.</p>
 <form class="nick" id="hf"><input id="hi" placeholder="Home address (optional)" aria-label="Home address"><button>Save</button></form></div>
 <div class="set"><p>Starting a new season, or handing the phone to another car?</p><button class="rst" id="rs">Reset my progress</button></div>
 </div></section>
@@ -199,65 +199,33 @@ footer{padding:10px 0 44px;font-size:14px;color:var(--mute)}
 <script>
 {
 const LEGS=[
-{"t":"Village & Main St","a":["98 Town Neck Rd, Sandwich, MA","16 Jarves St, Sandwich, MA","6 Jarves St, Sandwich, MA","159 Main St, Sandwich, MA","149 Main St, Sandwich, MA","142 Main St, Sandwich, MA","1 Water St, Sandwich, MA","67 Grove St, Sandwich, MA","175 Main St, Sandwich, MA","190 Main St, Sandwich, MA"],"s":[
- {"n":"Tree House Brewing","w":"98 Town Neck Rd; Frosty is on Town Neck Rd too","g":[[82,"Julius Shark","98 Town Neck Rd, Sandwich, MA"],[69,"Town Neck Frosty","Town Neck Rd, Sandwich, MA"]]},
- {"n":"Beth's Bakery","w":"16 Jarves St","g":[[37,"Chesterton","16 Jarves St, Sandwich, MA"]]},
- {"n":"Belfry Inn","w":"6 Jarves St","g":[[10,"The Innkeeper","6 Jarves St, Sandwich, MA"]]},
- {"n":"St. John's Church","w":"159 Main St","g":[[5,"Episcopal Shield","159 Main St, Sandwich, MA"]]},
- {"n":"Dan'l Webster Inn & Weather Store","w":"149 & 146 Main St","g":[[3,"Daniel Webster","149 Main St, Sandwich, MA"],[4,"Old Man Winter","146 Main St, Sandwich, MA"]]},
- {"n":"Library & First Church","w":"142 & 136 Main St","g":[[23,"Power Reader","142 Main St, Sandwich, MA"],[28,"Rainbow Dove","136 Main St, Sandwich, MA"]]},
- {"n":"Glass Museum & Dunbar House","w":"129 Main St & 1 Water St","g":[[2,"Dolphin Candlestick","129 Main St, Sandwich, MA"],[14,"Rose of the Tearoom","1 Water St, Sandwich, MA"]]},
- {"n":"Heritage Museums & Gardens","w":"67 Grove St","g":[[6,"Carousel Horse","67 Grove St, Sandwich, MA"]]},
- {"n":"Masonic Lodge & Decatur House","w":"175–176 Main St","g":[[43,"Masonic Symbol","175 Main St, Sandwich, MA"],[74,"Home Is Where the Heart Is","176 Main St, Sandwich, MA"]]},
- {"n":"Speclines","w":"190 Main St","g":[[34,"Lamplighter","190 Main St, Sandwich, MA"]]}]},
-{"t":"Route 6A east","a":["190 Main St, Sandwich, MA","134 Route 6A, Sandwich, MA","148 Route 6A, Sandwich, MA","152 Route 6A, Sandwich, MA","154 Route 6A, Sandwich, MA","161 Route 6A, Sandwich, MA","192 Route 6A, Sandwich, MA","6 Discovery Hill Rd, East Sandwich, MA","349 Route 6A, East Sandwich, MA","422 Route 6A, East Sandwich, MA"],"s":[
- {"n":"Sotheby's","w":"134 Route 6A","g":[[77,"Holly Homes","134 Route 6A, Sandwich, MA"]]},
- {"n":"Sullivan & Sullivan","w":"148 Route 6A","g":[[38,"Puppy Love","148 Route 6A, Sandwich, MA"]]},
- {"n":"Sandwich House of Pizza","w":"152 Route 6A","g":[[56,"Pizza","152 Route 6A, Sandwich, MA"]]},
- {"n":"Nickerson Funeral Home","w":"154 Route 6A","g":[[68,"Cardinal","154 Route 6A, Sandwich, MA"]]},
- {"n":"Snowy Owl","w":"161 Route 6A","g":[[72,"Snowy Owl","161 Route 6A, Sandwich, MA"]]},
- {"n":"Crow Farm","w":"192 Route 6A","g":[[7,"Crow","192 Route 6A, Sandwich, MA"]]},
- {"n":"Green Briar","w":"6 Discovery Hill Rd","g":[[27,"Peter Rabbit","6 Discovery Hill Rd, East Sandwich, MA"]]},
- {"n":"Scenic Roots & Gibbsville","w":"339–349 Route 6A","g":[[8,"Gardener","349 Route 6A, East Sandwich, MA"],[24,"Wonderland Christmas Tree","339 Route 6A, East Sandwich, MA"]]},
- {"n":"6A Convenience","w":"422 Route 6A","g":[[11,"Holiday Treats","422 Route 6A, East Sandwich, MA"]]}]},
-{"t":"East Sandwich & Quaker Meetinghouse Rd","a":["422 Route 6A, East Sandwich, MA","432 Route 6A, East Sandwich, MA","449 Route 6A, East Sandwich, MA","470 Route 6A, East Sandwich, MA","478 Route 6A, East Sandwich, MA","491 Route 6A, East Sandwich, MA","551 Route 6A, East Sandwich, MA","85 Old County Rd, East Sandwich, MA","365 Quaker Meetinghouse Rd, East Sandwich, MA","324 Quaker Meetinghouse Rd, East Sandwich, MA","260 Quaker Meetinghouse Rd, East Sandwich, MA"],"s":[
- {"n":"Titcomb's Bookshop","w":"432 Route 6A","g":[[12,"Colonial Man","432 Route 6A, East Sandwich, MA"]]},
- {"n":"Sand Dollar Realty","w":"449 Route 6A","g":[[13,"Sand Dollar","449 Route 6A, East Sandwich, MA"]]},
- {"n":"Glass Studio & East Sandwich Fire Station","w":"466–470 Route 6A — Moto San was the first Giant, 1998","g":[[15,"Moto San","470 Route 6A, East Sandwich, MA"],[39,"Firetruck","466 Route 6A, East Sandwich, MA"]]},
- {"n":"Grainger Pottery","w":"478 Route 6A","g":[[41,"Big Fish","478 Route 6A, East Sandwich, MA"]]},
- {"n":"Canning's Garage","w":"491 Route 6A","g":[[33,"Service Man","491 Route 6A, East Sandwich, MA"]]},
- {"n":"Riverview School","w":"551 Route 6A","g":[[18,"Just in Time Student","551 Route 6A, East Sandwich, MA"]]},
- {"n":"Nye Museum","w":"85 Old County Rd","g":[[78,"Candlestick","85 Old County Rd, East Sandwich, MA"]]},
- {"n":"Sandwich High School","w":"365 Quaker Meetinghouse Rd","g":[[21,"Blue Knight & Squire","365 Quaker Meetinghouse Rd, East Sandwich, MA"]]},
- {"n":"Mary's Thrift Store & Corpus Christi","w":"324–330 Quaker Meetinghouse Rd","g":[[31,"Angel","330 Quaker Meetinghouse Rd, East Sandwich, MA"],[30,"Nativity","324 Quaker Meetinghouse Rd, East Sandwich, MA"]]},
- {"n":"Oak Ridge School","w":"260 Quaker Meetinghouse Rd","g":[[29,"Compass Rose","260 Quaker Meetinghouse Rd, East Sandwich, MA"]]}]},
-{"t":"South side & Route 130","a":["260 Quaker Meetinghouse Rd, East Sandwich, MA","70 Country Club Rd, Sandwich, MA","64 Quaker Meetinghouse Rd, Forestdale, MA","255 Cotuit Rd, Sandwich, MA","311 Cotuit Rd, Sandwich, MA","280 Route 130, Sandwich, MA","151 Route 130, Forestdale, MA","360 Route 130, Sandwich, MA","449 Route 130, Sandwich, MA","115 Route 6A, Sandwich, MA"],"s":[
- {"n":"The Ridge Club","w":"70 Country Club Rd — a detour","g":[[66,"Golfer","70 Country Club Rd, Sandwich, MA"]]},
- {"n":"Sandwich Skate Park","w":"64 Quaker Meetinghouse Rd","g":[[87,"Skateboard","64 Quaker Meetinghouse Rd, Forestdale, MA"]]},
- {"n":"Sandwich Police","w":"255 Cotuit Rd","g":[[62,"Police Car","255 Cotuit Rd, Sandwich, MA"]]},
- {"n":"Canterbury Market","w":"311 Cotuit Rd","g":[[57,"Santa's Sleigh Village","311 Cotuit Rd, Sandwich, MA"]]},
- {"n":"Route 130 plaza","w":"280 Route 130: Tomatoes, Fitzi's, Heritage Theater, Spaulding","g":[[58,"Marco Tomato","280 Route 130, Sandwich, MA"],[64,"Fitzi","280 Route 130, Sandwich, MA"],[22,"Peace Dove","280 Route 130, Sandwich, MA"],[70,"Wheelchair","337 Cotuit Rd, Sandwich, MA"]]},
- {"n":"Forestdale School","w":"151 Route 130","g":[[63,"F.S. Readers","151 Route 130, Forestdale, MA"]]},
- {"n":"Sandwich Car Wash","w":"360 Route 130","g":[[65,"Sudsy","360 Route 130, Sandwich, MA"]]},
- {"n":"In Good Health","w":"449 Route 130 — new this season","g":[[90,"Sandwich Claus","449 Route 130, Sandwich, MA"]]},
- {"n":"Sandwich Fire HQ","w":"115 Route 6A","g":[[25,"Fireman with Hose","115 Route 6A, Sandwich, MA"]]}]},
-{"t":"Route 6A west & the harbor","a":["115 Route 6A, Sandwich, MA","105 Route 6A, Sandwich, MA","95 Route 6A, Sandwich, MA","85 Route 6A, Sandwich, MA","82 Route 6A, Sandwich, MA","92 Tupper Rd, Sandwich, MA","66 Tupper Rd, Sandwich, MA","12 Freezer Rd, Sandwich, MA","8 Gallo Rd, Sandwich, MA","4 Merchants Rd, Sandwich, MA","54 Route 6A, Sandwich, MA","42 Route 6A, Sandwich, MA"],"s":[
- {"n":"Classy Cuts","w":"105 Route 6A","g":[[46,"Scissor Snowflake","105 Route 6A, Sandwich, MA"]]},
- {"n":"Oceanside Animal Hospital","w":"95 Route 6A","g":[[67,"Dr. Doolittle","95 Route 6A, Sandwich, MA"]]},
- {"n":"Cape Cod 5","w":"85 Route 6A","g":[[54,"Piggie Bank","85 Route 6A, Sandwich, MA"]]},
- {"n":"A Village Florist","w":"82 Route 6A","g":[[36,"Poinsettia","82 Route 6A, Sandwich, MA"]]},
- {"n":"Almeida & Carlson","w":"92 Tupper Rd","g":[[86,"Big Ship","92 Tupper Rd, Sandwich, MA"]]},
- {"n":"Bannon Construction","w":"66 Tupper Rd — new this season","g":[[89,"Builder","66 Tupper Rd, Sandwich, MA"]]},
- {"n":"Sandwich Marina","w":"12 Freezer Rd","g":[[60,"Herb the Tuna","12 Freezer Rd, Sandwich, MA"]]},
- {"n":"Superior Lobster","w":"8 Gallo Rd","g":[[9,"Lobsterman","8 Gallo Rd, Sandwich, MA"]]},
- {"n":"Merchants Rd plaza","w":"4–8 Merchants Rd","g":[[48,"Wish Wand","4 Merchants Rd, Sandwich, MA"],[76,"Oriana Jewelers","8 Merchants Rd, Sandwich, MA"]]},
- {"n":"Sandwich Lodge","w":"54 Route 6A","g":[[40,"The Candlestick","54 Route 6A, Sandwich, MA"]]},
- {"n":"Piano Works","w":"42 Route 6A","g":[[50,"Musical Note","42 Route 6A, Sandwich, MA"]]}]},
-{"t":"Sagamore finale","a":["42 Route 6A, Sandwich, MA","32 Route 6A, Sandwich, MA","21 Route 6A, Sandwich, MA","20 Main St, Sandwich, MA","1131 Sandwich Rd, Sagamore, MA"],"s":[
- {"n":"Shawme Animal Hospital","w":"32 Route 6A","g":[[51,"Salty Lou the Dog","32 Route 6A, Sandwich, MA"]]},
- {"n":"Twin Acres","w":"21 Route 6A","g":[[59,"Ice Cream Cone","21 Route 6A, Sandwich, MA"]]},
- {"n":"American Legion","w":"20 Main St","g":[[52,"American Flag","20 Main St, Sandwich, MA"]]},
- {"n":"The Sagamore Inn","w":"1131 Sandwich Rd, Sagamore","g":[[45,"The Chef","1131 Sandwich Rd, Sagamore, MA"]]}]}];
+{"t":"Sagamore, the harbor & the village","a":["1131 Sandwich Rd, Sagamore, MA","20 Main St, Sandwich, MA","66 Tupper Rd, Sandwich, MA","12 Freezer Rd, Sandwich, MA","8 Gallo Rd, Sandwich, MA","82 Route 6A, Sandwich, MA","98 Town Neck Rd, Sandwich, MA","16 Jarves St, Sandwich, MA","67 Grove St, Sandwich, MA","190 Main St, Sandwich, MA"],"s":[
+ {"n":"The Sagamore Inn","w":"Stop · 1131 Sandwich Rd","g":[[45,"The Chef","1131 Sandwich Rd, Sagamore, MA"]]},
+ {"n":"American Legion","w":"Stop · 20 Main St, at the fork with 6A","g":[[52,"American Flag","20 Main St, Sandwich, MA"]]},
+ {"n":"Route 6A heading east","w":"Drive-by · Twin Acres, Shawme Animal Hospital, Piano Works, Sandwich Lodge","g":[[59,"Ice Cream Cone","21 Route 6A, Sandwich, MA"],[51,"Salty Lou the Dog","32 Route 6A, Sandwich, MA"],[50,"Musical Note","42 Route 6A, Sandwich, MA"],[40,"The Candlestick","54 Route 6A, Sandwich, MA"]]},
+ {"n":"Merchants Rd & Tupper Rd","w":"Stop · 66 Tupper Rd; the Merchants Rd shops are at the corner","g":[[48,"Wish Wand","4 Merchants Rd, Sandwich, MA"],[76,"Oriana Jewelers","8 Merchants Rd, Sandwich, MA"],[89,"Builder","66 Tupper Rd, Sandwich, MA"]]},
+ {"n":"Sandwich Marina","w":"Stop · 12 Freezer Rd","g":[[60,"Herb the Tuna","12 Freezer Rd, Sandwich, MA"]]},
+ {"n":"Superior Lobster","w":"Stop · 8 Gallo Rd","g":[[9,"Lobsterman","8 Gallo Rd, Sandwich, MA"]]},
+ {"n":"Back to 6A, a short jog west","w":"Drive-by, then stop at A Village Florist, 82 Route 6A","g":[[86,"Big Ship","92 Tupper Rd, Sandwich, MA"],[67,"Dr. Doolittle","95 Route 6A, Sandwich, MA"],[54,"Piggie Bank","85 Route 6A, Sandwich, MA"],[36,"Poinsettia","82 Route 6A, Sandwich, MA"]]},
+ {"n":"Route 6A east to Town Neck Rd","w":"Drive-by · Classy Cuts, Fire HQ, Sotheby's","g":[[46,"Scissor Snowflake","105 Route 6A, Sandwich, MA"],[25,"Fireman with Hose","115 Route 6A, Sandwich, MA"],[77,"Holly Homes","134 Route 6A, Sandwich, MA"]]},
+ {"n":"Town Neck Rd","w":"Stop · Tree House Brewing, 98 Town Neck Rd; Frosty is along the way","g":[[69,"Town Neck Frosty","Town Neck Rd, Sandwich, MA"],[82,"Julius Shark","98 Town Neck Rd, Sandwich, MA"]]},
+ {"n":"Jarves St","w":"Stop · Beth's Bakery, then past the Belfry Inn","g":[[37,"Chesterton","16 Jarves St, Sandwich, MA"],[10,"The Innkeeper","6 Jarves St, Sandwich, MA"]]},
+ {"n":"Main St, heading west","w":"Drive-by · St. John's, Dan'l Webster Inn, Weather Store, Library, First Church, Glass Museum, Dunbar House","g":[[5,"Episcopal Shield","159 Main St, Sandwich, MA"],[3,"Daniel Webster","149 Main St, Sandwich, MA"],[4,"Old Man Winter","146 Main St, Sandwich, MA"],[23,"Power Reader","142 Main St, Sandwich, MA"],[28,"Rainbow Dove","136 Main St, Sandwich, MA"],[2,"Dolphin Candlestick","129 Main St, Sandwich, MA"],[14,"Rose of the Tearoom","1 Water St, Sandwich, MA"]]},
+ {"n":"Heritage Museums & Gardens","w":"Stop · 67 Grove St","g":[[6,"Carousel Horse","67 Grove St, Sandwich, MA"]]},
+ {"n":"Main St, heading east","w":"Back through the village to Speclines, 190 Main St","g":[[43,"Masonic Symbol","175 Main St, Sandwich, MA"],[74,"Home Is Where the Heart Is","176 Main St, Sandwich, MA"],[34,"Lamplighter","190 Main St, Sandwich, MA"]]}]},
+{"t":"Route 6A east, then the south side","a":["190 Main St, Sandwich, MA","6 Discovery Hill Rd, East Sandwich, MA","551 Route 6A, East Sandwich, MA","85 Old County Rd, East Sandwich, MA","365 Quaker Meetinghouse Rd, East Sandwich, MA","260 Quaker Meetinghouse Rd, East Sandwich, MA","70 Country Club Rd, Sandwich, MA","64 Quaker Meetinghouse Rd, Forestdale, MA","151 Route 130, Forestdale, MA","255 Cotuit Rd, Sandwich, MA","449 Route 130, Sandwich, MA"],"s":[
+ {"n":"Route 6A heading east","w":"Drive-by · Sullivan & Sullivan, House of Pizza, Nickerson, Snowy Owl, Crow Farm","g":[[38,"Puppy Love","148 Route 6A, Sandwich, MA"],[56,"Pizza","152 Route 6A, Sandwich, MA"],[68,"Cardinal","154 Route 6A, Sandwich, MA"],[72,"Snowy Owl","161 Route 6A, Sandwich, MA"],[7,"Crow","192 Route 6A, Sandwich, MA"]]},
+ {"n":"Green Briar","w":"Stop · 6 Discovery Hill Rd, just off 6A","g":[[27,"Peter Rabbit","6 Discovery Hill Rd, East Sandwich, MA"]]},
+ {"n":"Route 6A through East Sandwich","w":"Drive-by · Gibbsville, Scenic Roots, 6A Convenience, Titcomb's, Sand Dollar, Fire Station, Glass Studio, Grainger, Canning's","g":[[24,"Wonderland Christmas Tree","339 Route 6A, East Sandwich, MA"],[8,"Gardener","349 Route 6A, East Sandwich, MA"],[11,"Holiday Treats","422 Route 6A, East Sandwich, MA"],[12,"Colonial Man","432 Route 6A, East Sandwich, MA"],[13,"Sand Dollar","449 Route 6A, East Sandwich, MA"],[39,"Firetruck","466 Route 6A, East Sandwich, MA"],[15,"Moto San","470 Route 6A, East Sandwich, MA"],[41,"Big Fish","478 Route 6A, East Sandwich, MA"],[33,"Service Man","491 Route 6A, East Sandwich, MA"]]},
+ {"n":"Riverview School","w":"Stop · 551 Route 6A, then turn back","g":[[18,"Just in Time Student","551 Route 6A, East Sandwich, MA"]]},
+ {"n":"Nye Museum","w":"Stop · 85 Old County Rd","g":[[78,"Candlestick","85 Old County Rd, East Sandwich, MA"]]},
+ {"n":"Quaker Meetinghouse Rd","w":"Stops at the high school and Oak Ridge School; Mary's and Corpus Christi are in between","g":[[21,"Blue Knight & Squire","365 Quaker Meetinghouse Rd, East Sandwich, MA"],[31,"Angel","330 Quaker Meetinghouse Rd, East Sandwich, MA"],[30,"Nativity","324 Quaker Meetinghouse Rd, East Sandwich, MA"],[29,"Compass Rose","260 Quaker Meetinghouse Rd, East Sandwich, MA"]]},
+ {"n":"The Ridge Club","w":"Stop · 70 Country Club Rd, the one real detour","g":[[66,"Golfer","70 Country Club Rd, Sandwich, MA"]]},
+ {"n":"Sandwich Skate Park","w":"Stop · 64 Quaker Meetinghouse Rd","g":[[87,"Skateboard","64 Quaker Meetinghouse Rd, Forestdale, MA"]]},
+ {"n":"Forestdale School","w":"Stop · 151 Route 130","g":[[63,"F.S. Readers","151 Route 130, Forestdale, MA"]]},
+ {"n":"Sandwich Police","w":"Stop · 255 Cotuit Rd","g":[[62,"Police Car","255 Cotuit Rd, Sandwich, MA"]]},
+ {"n":"Cotuit Rd heading north","w":"Drive-by · Canterbury Market, Spaulding","g":[[57,"Santa's Sleigh Village","311 Cotuit Rd, Sandwich, MA"],[70,"Wheelchair","337 Cotuit Rd, Sandwich, MA"]]},
+ {"n":"Route 130 heading north","w":"Drive-by · the Tomatoes plaza and Sandwich Car Wash, ending at In Good Health","g":[[58,"Marco Tomato","280 Route 130, Sandwich, MA"],[64,"Fitzi","280 Route 130, Sandwich, MA"],[22,"Peace Dove","280 Route 130, Sandwich, MA"],[65,"Sudsy","360 Route 130, Sandwich, MA"],[90,"Sandwich Claus","449 Route 130, Sandwich, MA"]]}]}];
 const ALL=[];LEGS.forEach((l,i)=>l.s.forEach(s=>s.g.forEach(g=>ALL.push({n:g[0],name:g[1],leg:i}))));
 const TOTAL=ALL.length,HALF=Math.ceil(TOTAL/2);
 const NAME={};ALL.forEach(g=>NAME[g.n]=g.name);
@@ -267,7 +235,7 @@ const ICON={star:'<path d="M18 4l4 9 10 1-7.5 6.5L27 30l-9-5-9 5 2.5-9.5L4 14l10
 const BADGES=[
  {id:'first',i:'bulb',t:'First Light',d:'Find your first Giant',ok:s=>s.n>=1},
  {id:'orig',i:'glass',t:'The Original',d:'Find Moto San, the very first Giant (1998)',ok:s=>s.f[15]},
- ...LEGS.map((l,i)=>({id:'leg'+i,i:'road',t:'Leg '+(i+1)+' cleared',d:l.t,ok:s=>s.legDone[i]})),
+ ...LEGS.map((l,i)=>({id:'leg'+i,i:'road',t:'Drive '+(i+1)+' done',d:l.t,ok:s=>s.legDone[i]})),
  {id:'half',i:'star',t:'Halfway There',d:'Find '+HALF+' Giants',ok:s=>s.n>=HALF},
  {id:'owl',i:'moon',t:'Night Owl',d:'Find a Giant after 8 pm',ok:s=>s.owl},
  {id:'bonus',i:'house',t:'Sharp Eyes',d:'Log 5 bonus sightings',ok:s=>s.b>=5},
@@ -282,16 +250,17 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}sync(
 function calc(){const n=Object.keys(st.f).length;const legDone=LEGS.map((l,i)=>ALL.filter(g=>g.leg===i).every(g=>st.f[g.n]));
  const owl=Object.values(st.f).some(t=>{const h=new Date(t).getHours();return h>=20||h<4});
  const s={f:st.f,n,b:st.b,legDone,owl};const nb=BADGES.filter(b=>b.ok(s)).length;
- const pts=n*10+legDone.filter(Boolean).length*50+st.b*5+(n>=TOTAL?250:0);return {...s,nb,pts}}
-function legUrl(i){const a=LEGS[i].a.slice();if(i===LEGS.length-1&&st.home.trim())a.push(st.home.trim());
+ const pts=n*10+legDone.filter(Boolean).length*150+st.b*5+(n>=TOTAL?250:0);return {...s,nb,pts}}
+function legUrl(i){const a=LEGS[i].a.slice();
  const q=new URLSearchParams({api:'1',travelmode:'driving'});if(i>0)q.set('origin',a.shift());q.set('destination',a.pop());if(a.length)q.set('waypoints',a.join('|'));
  return 'https://www.google.com/maps/dir/?'+q.toString()}
+function homeUrl(){const q=new URLSearchParams({api:'1',travelmode:'driving',origin:LEGS[LEGS.length-1].a.slice(-1)[0],destination:st.home.trim()});return 'https://www.google.com/maps/dir/?'+q.toString()}
 const ring=(d,t)=>{const r=19,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="${r}" fill="none" stroke="#24426b" stroke-width="5"/><circle cx="23" cy="23" r="${r}" fill="none" stroke="${d===t?'#7fd99a':'#ffc94d'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*d/t} ${c}" transform="rotate(-90 23 23)"/><text x="23" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#f3efe4">${d}/${t}</text></svg>`};
 function renderLegs(){const open=[...document.querySelectorAll('details.leg')].map(d=>d.open);
  const firstOpen=LEGS.findIndex((l,i)=>!ALL.filter(g=>g.leg===i).every(g=>st.f[g.n]));
  document.getElementById('legs').innerHTML=LEGS.map((l,i)=>{const gs=ALL.filter(g=>g.leg===i),d=gs.filter(g=>st.f[g.n]).length;
   const isOpen=open.length?open[i]:i===firstOpen;
-  return `<details class="leg" ${isOpen?'open':''}><summary>${ring(d,gs.length)}<div class="lg"><h3>Leg ${i+1}: ${esc(l.t)}</h3><span>${l.s.length} stops · ${gs.length} Giants${i===LEGS.length-1&&st.home.trim()?' · ends at your home':''}</span></div></summary><div class="legb"><a class="go" href="${esc(legUrl(i))}" target="_blank" rel="noopener">Open Leg ${i+1} in Google Maps</a>${l.s.map(s=>`<div class="stop"><p><b>${esc(s.n)}</b> · ${esc(s.w)}</p><div class="gs">${s.g.map(g=>`<button class="g ${st.f[g[0]]?'on':''}" data-n="${g[0]}" aria-pressed="${!!st.f[g[0]]}"><small>#${g[0]}</small>${esc(g[1])}</button>`).join('')}</div></div>`).join('')}</div></details>`}).join('')}
+  return `<details class="leg" ${isOpen?'open':''}><summary>${ring(d,gs.length)}<div class="lg"><h3>Drive ${i+1}: ${esc(l.t)}</h3><span>${gs.length} Giants</span></div></summary><div class="legb"><a class="go" href="${esc(legUrl(i))}" target="_blank" rel="noopener">Open Drive ${i+1} in Google Maps</a>${l.s.map(s=>`<div class="stop"><p><b>${esc(s.n)}</b> · ${esc(s.w)}</p><div class="gs">${s.g.map(g=>`<button class="g ${st.f[g[0]]?'on':''}" data-n="${g[0]}" aria-pressed="${!!st.f[g[0]]}"><small>#${g[0]}</small>${esc(g[1])}</button>`).join('')}</div></div>`).join('')}${i===LEGS.length-1&&st.home.trim()?`<a class="go" href="${esc(homeUrl())}" target="_blank" rel="noopener">Then drive home</a>`:''}</div></details>`}).join('')}
 function drawString(){const svg=document.getElementById('str'),W=svg.clientWidth||600,H=170;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const rows=W<520?4:2,per=Math.ceil(TOTAL/rows),cols=['#ff6b5a','#ffc94d','#7fd99a','#8fd3ff','#ffffff'];let o='';
  const rh=H/rows;for(let r=0;r<rows;r++){const y0=rh*r+10;let p=`M0 ${y0}`;for(let k=0;k<=per;k++){const x=k*W/per;p+=` Q${x+W/per/2} ${y0+rh*0.42} ${x+W/per} ${y0}`}o+=`<path d="${p}" fill="none" stroke="#3a516f" stroke-width="1.5"/>`}
@@ -308,11 +277,11 @@ document.getElementById('legs').addEventListener('click',e=>{const b=e.target.cl
  if(st.f[n]){delete st.f[n]}else{st.f[n]=Date.now()}save();
  const after=calc();b.classList.toggle('on',!!st.f[n]);b.setAttribute('aria-pressed',!!st.f[n]);
  const ld=after.legDone.findIndex((d,i)=>d&&!before.legDone[i]);
- if(st.f[n])toast(ld>=0?`Leg ${ld+1} cleared! +50 bonus`:(after.nb>before.nb?`New badge! #${n} ${NAME[n]}`:`+10 · #${n} ${NAME[n]}`));
+ if(st.f[n])toast(ld>=0?`Drive ${ld+1} done! +150 bonus`:(after.nb>before.nb?`New badge! #${n} ${NAME[n]}`:`+10 · #${n} ${NAME[n]}`));
  renderTop();const d=b.closest('details');const i=[...document.querySelectorAll('details.leg')].indexOf(d);d.querySelector('.ring').outerHTML=ring(ALL.filter(g=>g.leg===i&&st.f[g.n]).length,ALL.filter(g=>g.leg===i).length)});
 document.getElementById('bAdd').addEventListener('click',()=>{if(st.b>=5){toast('Bonus maxed out at 5 sightings');return}st.b++;save();renderTop();toast('+5 bonus sighting')});
 const hi=document.getElementById('hi');hi.value=st.home||'';
-document.getElementById('hf').addEventListener('submit',e=>{e.preventDefault();st.home=hi.value.trim();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}renderLegs();toast(st.home?'Last leg now ends at your home':'Home cleared')});
+document.getElementById('hf').addEventListener('submit',e=>{e.preventDefault();st.home=hi.value.trim();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}renderLegs();toast(st.home?'Drive-home button added':'Home cleared')});
 let armed=0;const rs=document.getElementById('rs');rs.addEventListener('click',()=>{if(!armed){armed=1;rs.textContent='Tap again to erase everything';setTimeout(()=>{armed=0;rs.textContent='Reset my progress'},4000);return}
  armed=0;rs.textContent='Reset my progress';st.f={};st.b=0;save();render();toast('Progress reset')});
 new ResizeObserver(drawString).observe(document.getElementById('str'));
