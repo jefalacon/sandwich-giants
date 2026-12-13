@@ -186,9 +186,11 @@ details[open] .chev{transform:rotate(180deg)}
 .bonus{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .bonus p{margin:0;flex:1 1 260px}
 .pl{background:var(--sky);color:#06243a}
+#gvBtn[aria-pressed="true"]{background:var(--grn);color:#08210f}
 </style>
 <section><div class="w"><h2>Bonus sightings</h2>
 <div class="bonus"><p>About two dozen Giants stand at private homes and aren't on the route. Spot one? Log it for 5 points (up to 25). View them from the road only.</p><div style="display:flex;gap:10px;align-items:center"><b id="bn" style="font:800 28px Fraunces,serif">0</b><button class="pl" id="bAdd">+ I spotted one</button></div></div>
+<div class="bonus" style="margin-top:10px"><p><b>Gibbsville at Kayla's</b> · not a Giant, but a great light display. A family yard has turned into its own Christmas village here for over 50 years, at 339 Route 6A across from the end of Quaker Meetinghouse Rd. It's free to walk through, and the family collects canned goods for the Sandwich Food Pantry. Worth 25 points. <a href="https://www.google.com/maps/search/?api=1&amp;query=339+Route+6A%2C+East+Sandwich%2C+MA" target="_blank" rel="noopener" style="color:var(--gold)">Map</a></p><button class="pl" id="gvBtn" aria-pressed="false">We visited</button></div>
 </div></section>
 
 
@@ -219,7 +221,7 @@ footer{padding:10px 0 44px;font-size:14px;color:var(--mute)}
 <script>
 {
 const LEGS=[
-{"t":"Sagamore, the harbor & the village","a":["1131 Sandwich Rd, Sagamore, MA","20 Main St, Sandwich, MA","66 Tupper Rd, Sandwich, MA","12 Freezer Rd, Sandwich, MA","8 Gallo Rd, Sandwich, MA","82 Route 6A, Sandwich, MA","98 Town Neck Rd, Sandwich, MA","16 Jarves St, Sandwich, MA","67 Grove St, Sandwich, MA","190 Main St, Sandwich, MA"],"s":[
+{"t":"Sagamore, The Marina, and The Village","a":["1131 Sandwich Rd, Sagamore, MA","20 Main St, Sandwich, MA","66 Tupper Rd, Sandwich, MA","12 Freezer Rd, Sandwich, MA","8 Gallo Rd, Sandwich, MA","82 Route 6A, Sandwich, MA","98 Town Neck Rd, Sandwich, MA","16 Jarves St, Sandwich, MA","67 Grove St, Sandwich, MA","190 Main St, Sandwich, MA"],"s":[
  {"n":"The Sagamore Inn","w":"Stop · 1131 Sandwich Rd","g":[[45,"The Chef","1131 Sandwich Rd, Sagamore, MA"]]},
  {"n":"American Legion","w":"Stop · 20 Main St, at the fork with 6A","g":[[52,"American Flag","20 Main St, Sandwich, MA"]]},
  {"n":"Route 6A heading east","w":"Drive-by · Twin Acres, Shawme Animal Hospital, Piano Works, Sandwich Lodge","g":[[59,"Ice Cream Cone","21 Route 6A, Sandwich, MA"],[51,"Salty Lou the Dog","32 Route 6A, Sandwich, MA"],[50,"Musical Note","42 Route 6A, Sandwich, MA"],[40,"The Candlestick","54 Route 6A, Sandwich, MA"]]},
@@ -233,9 +235,9 @@ const LEGS=[
  {"n":"Main St, heading west","w":"Drive-by · St. John's, Dan'l Webster Inn, Weather Store, Library, First Church, Glass Museum, Dunbar House","g":[[5,"Episcopal Shield","159 Main St, Sandwich, MA"],[3,"Daniel Webster","149 Main St, Sandwich, MA"],[4,"Old Man Winter","146 Main St, Sandwich, MA"],[23,"Power Reader","142 Main St, Sandwich, MA"],[28,"Rainbow Dove","136 Main St, Sandwich, MA"],[2,"Dolphin Candlestick","129 Main St, Sandwich, MA"],[14,"Rose of the Tearoom","1 Water St, Sandwich, MA"]]},
  {"n":"Heritage Museums & Gardens","w":"Stop · 67 Grove St","g":[[6,"Carousel Horse","67 Grove St, Sandwich, MA"]]},
  {"n":"Main St, heading east","w":"Back through the village to Speclines, 190 Main St","g":[[43,"Masonic Symbol","175 Main St, Sandwich, MA"],[74,"Home Is Where the Heart Is","176 Main St, Sandwich, MA"],[34,"Lamplighter","190 Main St, Sandwich, MA"]]}]},
-{"t":"Route 6A east, then the south side","a":["190 Main St, Sandwich, MA","551 Route 6A, East Sandwich, MA","85 Old County Rd, East Sandwich, MA","365 Quaker Meetinghouse Rd, East Sandwich, MA","260 Quaker Meetinghouse Rd, East Sandwich, MA","70 Country Club Rd, Sandwich, MA","64 Quaker Meetinghouse Rd, Forestdale, MA","151 Route 130, Forestdale, MA","255 Cotuit Rd, Sandwich, MA","449 Route 130, Sandwich, MA"],"s":[
+{"t":"East Sandwich, QMH, Forestdale, and 130","a":["190 Main St, Sandwich, MA","551 Route 6A, East Sandwich, MA","85 Old County Rd, East Sandwich, MA","365 Quaker Meetinghouse Rd, East Sandwich, MA","260 Quaker Meetinghouse Rd, East Sandwich, MA","70 Country Club Rd, Sandwich, MA","64 Quaker Meetinghouse Rd, Forestdale, MA","151 Route 130, Forestdale, MA","255 Cotuit Rd, Sandwich, MA","449 Route 130, Sandwich, MA"],"s":[
  {"n":"Route 6A heading east","w":"Drive-by · Sullivan & Sullivan, House of Pizza, Nickerson, Snowy Owl, Crow Farm","g":[[38,"Puppy Love","148 Route 6A, Sandwich, MA"],[56,"Pizza","152 Route 6A, Sandwich, MA"],[68,"Cardinal","154 Route 6A, Sandwich, MA"],[72,"Snowy Owl","161 Route 6A, Sandwich, MA"],[7,"Crow","192 Route 6A, Sandwich, MA"]]},
- {"n":"Route 6A through East Sandwich","w":"Drive-by · Green Briar's sign at the corner of Discovery Hill Rd, then Gibbsville, Scenic Roots, 6A Convenience, Titcomb's, Sand Dollar, Fire Station, Glass Studio, Grainger, Canning's","g":[[27,"Peter Rabbit","Route 6A & Discovery Hill Rd, East Sandwich, MA"],[24,"Wonderland Christmas Tree","339 Route 6A, East Sandwich, MA"],[8,"Gardener","349 Route 6A, East Sandwich, MA"],[11,"Holiday Treats","422 Route 6A, East Sandwich, MA"],[12,"Colonial Man","432 Route 6A, East Sandwich, MA"],[13,"Sand Dollar","449 Route 6A, East Sandwich, MA"],[39,"Firetruck","466 Route 6A, East Sandwich, MA"],[15,"Moto San","470 Route 6A, East Sandwich, MA"],[41,"Big Fish","478 Route 6A, East Sandwich, MA"],[33,"Service Man","491 Route 6A, East Sandwich, MA"]]},
+ {"n":"Route 6A through East Sandwich","w":"Drive-by · Green Briar's sign at the corner of Discovery Hill Rd, then Gibbsville at Kayla's (a bonus light display, see Bonus sightings), Scenic Roots, 6A Convenience, Titcomb's, Sand Dollar, Fire Station, Glass Studio, Grainger, Canning's","g":[[27,"Peter Rabbit","Route 6A & Discovery Hill Rd, East Sandwich, MA"],[24,"Wonderland Christmas Tree","339 Route 6A, East Sandwich, MA"],[8,"Gardener","349 Route 6A, East Sandwich, MA"],[11,"Holiday Treats","422 Route 6A, East Sandwich, MA"],[12,"Colonial Man","432 Route 6A, East Sandwich, MA"],[13,"Sand Dollar","449 Route 6A, East Sandwich, MA"],[39,"Firetruck","466 Route 6A, East Sandwich, MA"],[15,"Moto San","470 Route 6A, East Sandwich, MA"],[41,"Big Fish","478 Route 6A, East Sandwich, MA"],[33,"Service Man","491 Route 6A, East Sandwich, MA"]]},
  {"n":"Riverview School","w":"Stop · 551 Route 6A, then turn back","g":[[18,"Just in Time Student","551 Route 6A, East Sandwich, MA"]]},
  {"n":"Nye Museum","w":"Stop · 85 Old County Rd","g":[[78,"Candlestick","85 Old County Rd, East Sandwich, MA"]]},
  {"n":"Quaker Meetinghouse Rd","w":"Stops at the high school and Oak Ridge School; Mary's and Corpus Christi are in between","g":[[21,"Blue Knight & Squire","365 Quaker Meetinghouse Rd, East Sandwich, MA"],[31,"Angel","330 Quaker Meetinghouse Rd, East Sandwich, MA"],[30,"Nativity","324 Quaker Meetinghouse Rd, East Sandwich, MA"],[29,"Compass Rose","260 Quaker Meetinghouse Rd, East Sandwich, MA"]]},
@@ -264,14 +266,14 @@ const migF=f=>{const o={};for(const k in f){const n=k in MIG?MIG[k]:+k;if(n&&NAM
 const KEY='giantHunt2026';
 let st={f:{},b:0};
 try{const cur=localStorage.getItem(KEY);if(cur)Object.assign(st,JSON.parse(cur));else{const old=JSON.parse(localStorage.getItem('giantHunt')||'{}');Object.assign(st,old);st.f=migF(old.f||{})}}catch(e){}
-st={f:st.f||{},b:st.b||0};
+st={f:st.f||{},b:st.b||0,gv:!!st.gv};
 for(const k in st.f)if(!NAME[k])delete st.f[k];
 try{localStorage.setItem(KEY,JSON.stringify(st));localStorage.removeItem('giantHunt')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}sync()};
 function calc(){const n=Object.keys(st.f).length;const legDone=LEGS.map((l,i)=>ALL.filter(g=>g.leg===i).every(g=>st.f[g.n]));
  const owl=Object.values(st.f).some(t=>{const h=new Date(t).getHours();return h>=20||h<4});
  const s={f:st.f,n,b:st.b,legDone,owl};const nb=BADGES.filter(b=>b.ok(s)).length;
- const pts=n*10+legDone.filter(Boolean).length*150+st.b*5+(n>=TOTAL?250:0);return {...s,nb,pts}}
+ const pts=n*10+legDone.filter(Boolean).length*150+st.b*5+(n>=TOTAL?250:0)+(st.gv?25:0);return {...s,nb,pts}}
 function legUrl(i){const a=LEGS[i].a.slice();
  const q=new URLSearchParams({api:'1',travelmode:'driving'});if(i>0)q.set('origin',a.shift());q.set('destination',a.pop());if(a.length)q.set('waypoints',a.join('|'));
  return 'https://www.google.com/maps/dir/?'+q.toString()}
@@ -286,7 +288,7 @@ function drawString(){const svg=document.getElementById('str'),W=svg.clientWidth
  const rh=H/rows;for(let r=0;r<rows;r++){const y0=rh*r+10;let p=`M0 ${y0}`;for(let k=0;k<=per;k++){const x=k*W/per;p+=` Q${x+W/per/2} ${y0+rh*0.42} ${x+W/per} ${y0}`}o+=`<path d="${p}" fill="none" stroke="#3a516f" stroke-width="1.5"/>`}
  ALL.forEach((g,i)=>{const r=Math.floor(i/per),k=i%per,x=(k+.5)*W/per,y=rh*r+10+rh*0.21+2,on=st.f[g.n],c=cols[i%5];
   o+=`<g>${on?`<circle cx="${x}" cy="${y+9}" r="13" fill="${c}" opacity=".28"/>`:''}<rect x="${x-2.5}" y="${y-2}" width="5" height="5" fill="#5b6e88"/><ellipse cx="${x}" cy="${y+9}" rx="5.5" ry="8" fill="${on?c:'#1b3354'}" stroke="${on?c:'#33507a'}"><title>#${g.n} ${esc(g.name)}${on?' (found)':''}</title></ellipse></g>`});svg.innerHTML=o}
-function renderTop(){const s=calc();document.getElementById('nF').textContent=s.n;document.getElementById('nP').textContent=s.pts;document.getElementById('nB').textContent=s.nb;document.getElementById('bn').textContent=st.b;
+function renderTop(){const s=calc();document.getElementById('nF').textContent=s.n;document.getElementById('nP').textContent=s.pts;document.getElementById('nB').textContent=s.nb;document.getElementById('bn').textContent=st.b;const gb=document.getElementById('gvBtn');gb.textContent=st.gv?'Visited ✓':'We visited';gb.setAttribute('aria-pressed',st.gv);
  let ri=0;RANKS.forEach((r,i)=>{if(s.n>=r[0])ri=i});document.getElementById('rk').textContent=RANKS[ri][1];
  const nx=RANKS[ri+1];document.getElementById('nx').textContent=nx?`${nx[0]-s.n} more Giant${nx[0]-s.n===1?'':'s'} to become ${nx[1]}`:'You found every Giant on the route. Legendary.';
  document.getElementById('br').style.width=(s.n/TOTAL*100)+'%';
@@ -301,9 +303,10 @@ document.getElementById('legs').addEventListener('click',e=>{const b=e.target.cl
  renderTop();const d=b.closest('details');const i=[...document.querySelectorAll('details.leg')].indexOf(d);d.querySelector('.ring').outerHTML=ring(ALL.filter(g=>g.leg===i&&st.f[g.n]).length,ALL.filter(g=>g.leg===i).length)});
 document.getElementById('bAdd').addEventListener('click',()=>{if(st.b>=5){toast('Bonus maxed out at 5 sightings');return}st.b++;save();renderTop();toast('+5 bonus sighting')});
 let armed=0;const rs=document.getElementById('rs');rs.addEventListener('click',()=>{if(!armed){armed=1;rs.textContent='Tap again to erase everything';setTimeout(()=>{armed=0;rs.textContent='Reset my progress'},4000);return}
- armed=0;rs.textContent='Reset my progress';st.f={};st.b=0;save();render();toast('Progress reset')});
+ armed=0;rs.textContent='Reset my progress';st.f={};st.b=0;st.gv=false;save();render();toast('Progress reset')});
 new ResizeObserver(drawString).observe(document.getElementById('str'));
 
+document.getElementById('gvBtn').addEventListener('click',()=>{st.gv=!st.gv;save();renderTop();if(st.gv)toast('+25 · Gibbsville at Kayla\'s')});
 const MYMAPS='';
 if(MYMAPS.startsWith('https://')){document.getElementById('fullmap').hidden=false;document.getElementById('fullA').href=MYMAPS}
 const q=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
