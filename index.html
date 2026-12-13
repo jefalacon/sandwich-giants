@@ -60,7 +60,7 @@ button{min-height:44px;border-radius:999px;border:0;padding:0 18px;font-weight:7
 <header><div class="w"><a class="home" href="#">← Back</a>
 <h1>Where every Giant stands</h1>
 <p class="mute" style="margin:8px 0 0">Tap any Giant to see it in Google Maps. Most light up at dusk, around 4:15 pm in December.</p>
-<div class="full" id="fullmap" hidden><p><b>All 65 Giants on one map.</b> Opens the full pinned map in Google Maps.</p><a id="fullA" href="#" target="_blank" rel="noopener">Open the full map</a></div>
+<div class="full" id="fullmap" hidden><p><b>All 64 Giants on one map.</b> Opens the full pinned map in Google Maps.</p><a id="fullA" href="#" target="_blank" rel="noopener">Open the full map</a></div>
 </div></header>
 <div class="w" id="areas"></div>
 <div class="w" style="padding:24px 16px 40px"><a class="go" href="#play" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#1a1300;font-weight:700;text-decoration:none">Turn it into a hunt →</a>
@@ -127,8 +127,8 @@ h1{font-size:clamp(34px,8vw,52px);font-weight:800}
 <header><div class="w"><a class="home" href="#">← Back</a>
 <h1>Sandwich Giant Hunt</h1>
 <div class="rank"><b id="rk">Elf in training</b><span class="mute">Spot a Giant, tap it, light a bulb.</span></div>
-<svg id="str" role="img" aria-label="String of 65 bulbs, one per Giant"></svg>
-<div class="nums"><div><b id="nF">0</b><span>of 65 Giants</span></div><div><b id="nP">0</b><span>points</span></div><div><b id="nB">0</b><span>badges</span></div></div>
+<svg id="str" role="img" aria-label="String of 64 bulbs, one per Giant"></svg>
+<div class="nums"><div><b id="nF">0</b><span>of 64 Giants</span></div><div><b id="nP">0</b><span>points</span></div><div><b id="nB">0</b><span>badges</span></div></div>
 <p class="next" id="nx"></p><div class="bar"><i id="br"></i></div>
 </div></header>
 
@@ -178,7 +178,7 @@ details[open] .chev{transform:rotate(180deg)}
 .g small{opacity:.7;font-weight:400;margin-inline-end:4px}
 </style>
 <section><div class="w"><h2>The route</h2>
-<p class="mute" style="margin:0 0 6px">Two drives cover all 65 Giants. Each opens in Google Maps with directions; it stops only where you have to turn off the main road, and the rest of the Giants line the roads in between. Drive 1 starts from wherever you are and Drive 2 starts where Drive 1 ends. Tap a Giant when you see it lit up.</p>
+<p class="mute" style="margin:0 0 6px">The route and the game cover only Giants at businesses and public places like schools and churches; Giants at private homes are left out. Two drives cover all 64 of them. Each opens in Google Maps with directions; it stops only where you have to turn off the main road, and the rest of the Giants line the roads in between. Drive 1 starts from wherever you are and Drive 2 starts where Drive 1 ends. Tap a Giant when you see it lit up.</p>
 <div class="auto"><div><b>Auto check-off</b><span id="autoSt"></span></div><button id="autoBtn" class="pl" aria-pressed="false">Turn on</button></div>
 <div id="legs"></div></div></section>
 
@@ -211,7 +211,7 @@ footer{padding:10px 0 44px;font-size:14px;color:var(--mute)}
 <ul><li><b>Your location is never saved.</b> It isn't stored on your phone, and it isn't sent to us or to any server.</li>
 <li>Your phone compares where you are with the Giants' spots and checks off any within 500 feet. The only thing kept is the list of Giants you've found, the same as tapping them.</li>
 <li>It works only while this page is open on screen. It stops when you turn it off, close the page, or lock the phone.</li>
-<li>Spots are approximate, and Town Neck Frosty has no exact location, so keep tapping any it misses.</li></ul>
+<li>Spots are approximate, so keep tapping any it misses.</li></ul>
 <div class="btns"><button id="geoOk" class="pl">Turn on</button><button id="geoNo" class="ghost">Cancel</button></div>
 </div></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -228,7 +228,7 @@ const LEGS=[
  {"n":"Superior Lobster","w":"Stop · 8 Gallo Rd","g":[[9,"Lobsterman","8 Gallo Rd, Sandwich, MA"]]},
  {"n":"Back to 6A, a short jog west","w":"Drive-by, then stop at A Village Florist, 82 Route 6A","g":[[86,"Big Ship","92 Tupper Rd, Sandwich, MA"],[67,"Dr. Doolittle","95 Route 6A, Sandwich, MA"],[54,"Piggie Bank","85 Route 6A, Sandwich, MA"],[36,"Poinsettia","82 Route 6A, Sandwich, MA"]]},
  {"n":"Route 6A east to Town Neck Rd","w":"Drive-by · Classy Cuts, Fire HQ, Sotheby's","g":[[46,"Scissor Snowflake","105 Route 6A, Sandwich, MA"],[25,"Fireman with Hose","115 Route 6A, Sandwich, MA"],[77,"Holly Homes","134 Route 6A, Sandwich, MA"]]},
- {"n":"Town Neck Rd","w":"Stop · Tree House Brewing, 98 Town Neck Rd; Frosty is along the way","g":[[69,"Town Neck Frosty","Town Neck Rd, Sandwich, MA"],[82,"Julius Shark","98 Town Neck Rd, Sandwich, MA"]]},
+ {"n":"Town Neck Rd","w":"Stop · Tree House Brewing, 98 Town Neck Rd","g":[[82,"Julius Shark","98 Town Neck Rd, Sandwich, MA"]]},
  {"n":"Jarves St","w":"Stop · Beth's Bakery, then past the Belfry Inn","g":[[37,"Chesterton","16 Jarves St, Sandwich, MA"],[10,"The Innkeeper","6 Jarves St, Sandwich, MA"]]},
  {"n":"Main St, heading west","w":"Drive-by · St. John's, Dan'l Webster Inn, Weather Store, Library, First Church, Glass Museum, Dunbar House","g":[[5,"Episcopal Shield","159 Main St, Sandwich, MA"],[3,"Daniel Webster","149 Main St, Sandwich, MA"],[4,"Old Man Winter","146 Main St, Sandwich, MA"],[23,"Power Reader","142 Main St, Sandwich, MA"],[28,"Rainbow Dove","136 Main St, Sandwich, MA"],[2,"Dolphin Candlestick","129 Main St, Sandwich, MA"],[14,"Rose of the Tearoom","1 Water St, Sandwich, MA"]]},
  {"n":"Heritage Museums & Gardens","w":"Stop · 67 Grove St","g":[[6,"Carousel Horse","67 Grove St, Sandwich, MA"]]},
