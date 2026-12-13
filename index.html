@@ -177,9 +177,6 @@ summary::-webkit-details-marker{display:none}
 
 
 <style>
-.nick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.nick input{flex:1 1 180px;min-height:44px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);background:#0b1a2e;color:var(--ink);padding:0 12px}
-.nick button{background:var(--gold);color:#1a1300}
 .set{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}
 .set p{margin:0 0 8px}
 .rst{background:transparent;color:var(--red);border:1.5px solid var(--red)}
@@ -187,9 +184,8 @@ footer{padding:10px 0 44px;font-size:14px;color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);visibility:hidden;background:var(--gold);color:#1a1300;padding:12px 20px;border-radius:14px;font-weight:700;transition:transform .3s;z-index:9;max-width:92vw;text-align:center}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 </style>
-<section><div class="w"><h2>Settings</h2>
-<div class="set"><p>Add your home address and you'll get a button for the drive home after the last Giant. It stays on this device only.</p>
-<form class="nick" id="hf"><input id="hi" placeholder="Home address (optional)" aria-label="Home address"><button>Save</button></form></div>
+<section><div class="w"><h2>Your progress</h2>
+<div class="set"><p>Your progress is saved only on this phone, in this browser. Nothing is sent anywhere, and there are no accounts.</p></div>
 <div class="set"><p>Starting a new season, or handing the phone to another car?</p><button class="rst" id="rs">Reset my progress</button></div>
 </div></section>
 <footer><div class="w">Giants and sponsors are from the Sandwich Chamber of Commerce's 2026–27 Giants map; a few change each year, so check the Chamber's Giant Map at sandwichchamber.com. Most Giants light up at dusk, around 4:15 pm in December. Be kind to neighbors: don't stop in driveways.</div></footer>
@@ -242,9 +238,11 @@ const BADGES=[
 const MIG={84:82,71:69,76:74,79:77,57:56,70:68,74:72,80:78,68:66,89:87,64:62,58:57,59:58,66:64,72:70,65:63,67:65,69:67,88:86,60:0,62:60,56:0,78:76,61:59};
 const migF=f=>{const o={};for(const k in f){const n=k in MIG?MIG[k]:+k;if(n&&NAME[n])o[n]=f[k]}return o};
 const KEY='giantHunt2026';
-let st={f:{},b:0,nick:'',home:''};
+let st={f:{},b:0};
 try{const cur=localStorage.getItem(KEY);if(cur)Object.assign(st,JSON.parse(cur));else{const old=JSON.parse(localStorage.getItem('giantHunt')||'{}');Object.assign(st,old);st.f=migF(old.f||{})}}catch(e){}
+st={f:st.f||{},b:st.b||0};
 for(const k in st.f)if(!NAME[k])delete st.f[k];
+try{localStorage.setItem(KEY,JSON.stringify(st));localStorage.removeItem('giantHunt')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}sync()};
 function calc(){const n=Object.keys(st.f).length;const legDone=LEGS.map((l,i)=>ALL.filter(g=>g.leg===i).every(g=>st.f[g.n]));
  const owl=Object.values(st.f).some(t=>{const h=new Date(t).getHours();return h>=20||h<4});
@@ -253,13 +251,12 @@ function calc(){const n=Object.keys(st.f).length;const legDone=LEGS.map((l,i)=>A
 function legUrl(i){const a=LEGS[i].a.slice();
  const q=new URLSearchParams({api:'1',travelmode:'driving'});if(i>0)q.set('origin',a.shift());q.set('destination',a.pop());if(a.length)q.set('waypoints',a.join('|'));
  return 'https://www.google.com/maps/dir/?'+q.toString()}
-function homeUrl(){const q=new URLSearchParams({api:'1',travelmode:'driving',origin:LEGS[LEGS.length-1].a.slice(-1)[0],destination:st.home.trim()});return 'https://www.google.com/maps/dir/?'+q.toString()}
 const ring=(d,t)=>{const r=19,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="${r}" fill="none" stroke="#24426b" stroke-width="5"/><circle cx="23" cy="23" r="${r}" fill="none" stroke="${d===t?'#7fd99a':'#ffc94d'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*d/t} ${c}" transform="rotate(-90 23 23)"/><text x="23" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#f3efe4">${d}/${t}</text></svg>`};
 function renderLegs(){const open=[...document.querySelectorAll('details.leg')].map(d=>d.open);
  const firstOpen=LEGS.findIndex((l,i)=>!ALL.filter(g=>g.leg===i).every(g=>st.f[g.n]));
  document.getElementById('legs').innerHTML=LEGS.map((l,i)=>{const gs=ALL.filter(g=>g.leg===i),d=gs.filter(g=>st.f[g.n]).length;
   const isOpen=open.length?open[i]:i===firstOpen;
-  return `<details class="leg" ${isOpen?'open':''}><summary>${ring(d,gs.length)}<div class="lg"><h3>Drive ${i+1}: ${esc(l.t)}</h3><span>${gs.length} Giants</span></div></summary><div class="legb"><a class="go" href="${esc(legUrl(i))}" target="_blank" rel="noopener">Open Drive ${i+1} in Google Maps</a>${l.s.map(s=>`<div class="stop"><p><b>${esc(s.n)}</b> · ${esc(s.w)}</p><div class="gs">${s.g.map(g=>`<button class="g ${st.f[g[0]]?'on':''}" data-n="${g[0]}" aria-pressed="${!!st.f[g[0]]}"><small>#${g[0]}</small>${esc(g[1])}</button>`).join('')}</div></div>`).join('')}${i===LEGS.length-1&&st.home.trim()?`<a class="go" href="${esc(homeUrl())}" target="_blank" rel="noopener">Then drive home</a>`:''}</div></details>`}).join('')}
+  return `<details class="leg" ${isOpen?'open':''}><summary>${ring(d,gs.length)}<div class="lg"><h3>Drive ${i+1}: ${esc(l.t)}</h3><span>${gs.length} Giants</span></div></summary><div class="legb"><a class="go" href="${esc(legUrl(i))}" target="_blank" rel="noopener">Open Drive ${i+1} in Google Maps</a>${l.s.map(s=>`<div class="stop"><p><b>${esc(s.n)}</b> · ${esc(s.w)}</p><div class="gs">${s.g.map(g=>`<button class="g ${st.f[g[0]]?'on':''}" data-n="${g[0]}" aria-pressed="${!!st.f[g[0]]}"><small>#${g[0]}</small>${esc(g[1])}</button>`).join('')}</div></div>`).join('')}</div></details>`}).join('')}
 function drawString(){const svg=document.getElementById('str'),W=svg.clientWidth||600,H=170;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const rows=W<520?4:2,per=Math.ceil(TOTAL/rows),cols=['#ff6b5a','#ffc94d','#7fd99a','#8fd3ff','#ffffff'];let o='';
  const rh=H/rows;for(let r=0;r<rows;r++){const y0=rh*r+10;let p=`M0 ${y0}`;for(let k=0;k<=per;k++){const x=k*W/per;p+=` Q${x+W/per/2} ${y0+rh*0.42} ${x+W/per} ${y0}`}o+=`<path d="${p}" fill="none" stroke="#3a516f" stroke-width="1.5"/>`}
@@ -279,8 +276,6 @@ document.getElementById('legs').addEventListener('click',e=>{const b=e.target.cl
  if(st.f[n])toast(ld>=0?`Drive ${ld+1} done! +150 bonus`:(after.nb>before.nb?`New badge! #${n} ${NAME[n]}`:`+10 · #${n} ${NAME[n]}`));
  renderTop();const d=b.closest('details');const i=[...document.querySelectorAll('details.leg')].indexOf(d);d.querySelector('.ring').outerHTML=ring(ALL.filter(g=>g.leg===i&&st.f[g.n]).length,ALL.filter(g=>g.leg===i).length)});
 document.getElementById('bAdd').addEventListener('click',()=>{if(st.b>=5){toast('Bonus maxed out at 5 sightings');return}st.b++;save();renderTop();toast('+5 bonus sighting')});
-const hi=document.getElementById('hi');hi.value=st.home||'';
-document.getElementById('hf').addEventListener('submit',e=>{e.preventDefault();st.home=hi.value.trim();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}renderLegs();toast(st.home?'Drive-home button added':'Home cleared')});
 let armed=0;const rs=document.getElementById('rs');rs.addEventListener('click',()=>{if(!armed){armed=1;rs.textContent='Tap again to erase everything';setTimeout(()=>{armed=0;rs.textContent='Reset my progress'},4000);return}
  armed=0;rs.textContent='Reset my progress';st.f={};st.b=0;save();render();toast('Progress reset')});
 new ResizeObserver(drawString).observe(document.getElementById('str'));
