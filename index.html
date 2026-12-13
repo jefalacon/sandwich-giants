@@ -151,6 +151,19 @@ summary::-webkit-details-marker{display:none}
 .lg{flex:1}
 .lg h3{font-size:20px}
 .lg span{font-size:13px;color:var(--mute)}
+.auto{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0}
+.auto>div{flex:1 1 220px}
+.auto b{display:block}
+.auto span{font-size:14px;color:var(--mute)}
+.auto button[aria-pressed="true"]{background:var(--grn);color:#08210f}
+#geoDlg{position:fixed;inset:0;background:rgba(5,12,24,.85);display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+#geoDlg .box{background:var(--card);border-radius:18px;padding:20px;max-width:460px}
+#geoDlg h3{font-size:22px;margin-bottom:8px}
+#geoDlg p{margin:0}
+#geoDlg ul{padding-left:20px;margin:10px 0 16px}
+#geoDlg li{margin-bottom:6px}
+#geoDlg .btns{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .ring{width:46px;height:46px;flex:none}
 .chev{flex:none;width:40px;height:40px;border-radius:50%;background:#0b1a2e;display:grid;place-items:center;transition:transform .2s}
 details[open] .chev{transform:rotate(180deg)}
@@ -166,6 +179,7 @@ details[open] .chev{transform:rotate(180deg)}
 </style>
 <section><div class="w"><h2>The route</h2>
 <p class="mute" style="margin:0 0 6px">Two drives cover all 65 Giants. Each opens in Google Maps with directions; it stops only where you have to turn off the main road, and the rest of the Giants line the roads in between. Drive 1 starts from wherever you are and Drive 2 starts where Drive 1 ends. Tap a Giant when you see it lit up.</p>
+<div class="auto"><div><b>Auto check-off</b><span id="autoSt"></span></div><button id="autoBtn" class="pl" aria-pressed="false">Turn on</button></div>
 <div id="legs"></div></div></section>
 
 <style>
@@ -187,11 +201,19 @@ footer{padding:10px 0 44px;font-size:14px;color:var(--mute)}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 </style>
 <section><div class="w"><h2>Your progress</h2>
-<div class="set"><p>Your progress is saved only on this phone, in this browser. Nothing is sent anywhere, and there are no accounts.</p></div>
-<div class="set"><p>Starting a new season, or handing the phone to another car?</p><button class="rst" id="rs">Reset my progress</button></div>
+<button class="rst" id="rs">Reset my progress</button>
 </div></section>
 <footer><div class="w">Giants and sponsors are from the Sandwich Chamber of Commerce's 2026–27 Giants map; a few change each year, so check the Chamber's Giant Map at sandwichchamber.com. Most Giants light up at dusk, around 4:15 pm in December. Be kind to neighbors: don't stop in driveways.</div></footer>
 </div>
+<div id="geoDlg" role="dialog" aria-modal="true" aria-labelledby="geoT" hidden><div class="box">
+<h3 id="geoT">Before you turn on auto check-off</h3>
+<p>Your phone will ask to share its location with this page. Here's what happens with it:</p>
+<ul><li><b>Your location is never saved.</b> It isn't stored on your phone, and it isn't sent to us or to any server.</li>
+<li>Your phone compares where you are with the Giants' spots and checks off any within 500 feet. The only thing kept is the list of Giants you've found, the same as tapping them.</li>
+<li>It works only while this page is open on screen. It stops when you turn it off, close the page, or lock the phone.</li>
+<li>Spots are approximate, and Town Neck Frosty has no exact location, so keep tapping any it misses.</li></ul>
+<div class="btns"><button id="geoOk" class="pl">Turn on</button><button id="geoNo" class="ghost">Cancel</button></div>
+</div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -291,6 +313,27 @@ function route(){const h=location.hash.slice(1);const v=h==='map'?'mapv':h==='pl
 addEventListener('hashchange',route);route();
 
 function sync(){}
+const GEO={45:[41.76852,-70.52333],52:[41.76537,-70.52138],59:[41.76586,-70.51797],51:[41.76563,-70.51565],50:[41.76552,-70.51321],40:[41.76541,-70.51065],48:[41.76614,-70.50704],76:[41.76696,-70.50703],89:[41.76735,-70.50602],60:[41.76984,-70.50464],9:[41.77088,-70.50067],86:[41.7655,-70.50002],67:[41.76487,-70.50011],54:[41.76508,-70.50244],36:[41.76485,-70.50365],46:[41.76345,-70.49751],25:[41.76215,-70.49634],77:[41.75911,-70.4938],82:[41.7721,-70.49185],37:[41.75854,-70.4947],10:[41.7582,-70.49581],5:[41.7576,-70.49606],3:[41.75823,-70.49771],4:[41.75822,-70.49807],23:[41.75835,-70.49866],28:[41.7583,-70.499],2:[41.75811,-70.49975],14:[41.75771,-70.50007],6:[41.7474,-70.50883],43:[41.75627,-70.4941],74:[41.75603,-70.49397],34:[41.75503,-70.49218],38:[41.75739,-70.49155],56:[41.75719,-70.49125],68:[41.75689,-70.49086],72:[41.75528,-70.48901],7:[41.75103,-70.48458],27:[41.7476,-70.4688],24:[41.74414,-70.4576],8:[41.74347,-70.45497],11:[41.73932,-70.44387],12:[41.73894,-70.44263],13:[41.73824,-70.43927],39:[41.73781,-70.43602],15:[41.73775,-70.43543],41:[41.73762,-70.43434],33:[41.73737,-70.4311],18:[41.73558,-70.42027],78:[41.72942,-70.43249],21:[41.73258,-70.45752],31:[41.72932,-70.45772],30:[41.728,-70.45804],29:[41.72128,-70.4614],66:[41.68144,-70.45081],87:[41.69743,-70.49179],63:[41.69543,-70.49749],62:[41.69959,-70.48421],57:[41.70745,-70.48701],70:[41.7095,-70.4882],58:[41.71137,-70.48952],64:[41.71137,-70.48952],22:[41.71137,-70.48952],65:[41.72334,-70.48956],90:[41.73414,-70.49155]};
+// Auto check-off. Location is read only inside onPos and compared with GEO; it is never stored in st, localStorage, or any variable that outlives the callback, and nothing is sent over the network.
+const R500=152;
+let watchId=null;
+const autoBtn=document.getElementById('autoBtn'),autoSt=document.getElementById('autoSt'),dlg=document.getElementById('geoDlg');
+const OFF='Off. Turn it on and Giants within 500 feet check themselves off.';
+function dist(a,b,c,d){const r=x=>x*Math.PI/180,h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 12742000*Math.asin(Math.sqrt(h))}
+function onPos(p){const c=p.coords;if(c.accuracy>150){autoSt.textContent='On · waiting for a clearer GPS signal';return}
+ autoSt.textContent='On · checking as you drive';const got=[];
+ for(const n in GEO){if(st.f[n]||!NAME[n])continue;if(dist(c.latitude,c.longitude,GEO[n][0],GEO[n][1])<=R500){st.f[n]=Date.now();got.push(n)}}
+ if(got.length){save();render();toast(got.length===1?`Auto-checked #${got[0]} ${NAME[got[0]]}`:`Auto-checked ${got.length} Giants`)}}
+function stopAuto(){if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;autoBtn.textContent='Turn on';autoBtn.setAttribute('aria-pressed','false');autoSt.textContent=OFF}
+function startAuto(){if(!('geolocation' in navigator)){autoSt.textContent='This browser can\'t share location. You can still tap Giants by hand.';return}
+ autoBtn.textContent='Turn off';autoBtn.setAttribute('aria-pressed','true');autoSt.textContent='On · finding your location…';
+ watchId=navigator.geolocation.watchPosition(onPos,e=>{if(e.code!==1){autoSt.textContent='On · still looking for GPS…';return}stopAuto();autoSt.textContent='Location permission was declined. You can still tap Giants by hand.'},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})}
+autoSt.textContent=OFF;
+autoBtn.addEventListener('click',()=>{if(watchId!==null){stopAuto();return}dlg.hidden=false;document.getElementById('geoOk').focus()});
+document.getElementById('geoOk').addEventListener('click',()=>{dlg.hidden=true;startAuto()});
+document.getElementById('geoNo').addEventListener('click',()=>{dlg.hidden=true;autoBtn.focus()});
+dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){dlg.hidden=true;autoBtn.focus()}});
+addEventListener('pagehide',stopAuto);
 render();
 }
 </script>
