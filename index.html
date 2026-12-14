@@ -135,7 +135,7 @@ h1{font-size:clamp(34px,8vw,52px)}
 </style>
 <header><div class="w"><a class="home" href="#">← Back</a>
 <h1>Sandwich Giant Hunt</h1>
-<div class="rank"><b id="rk">Elf in Training</b><span class="mute">Spot a Giant, tap it, light a bulb.</span></div>
+<div class="rank"><b id="rk">Elf in Training</b><span class="mute">Spot a Giant, tap it, light a bulb. Find every one to earn Local status.</span></div>
 <svg id="str" role="img" aria-label="String of 65 bulbs, one per Giant"></svg>
 <div class="nums"><div><b id="nF">0</b><span>of 65 Giants</span></div><div><b id="nP">0</b><span>points</span></div><div><b id="nB">0</b><span>badges</span></div></div>
 <p class="next" id="nx"></p><div class="bar"><i id="br"></i></div>
@@ -278,7 +278,7 @@ const ALL=[];LEGS.forEach((l,i)=>l.s.forEach(s=>s.g.forEach(g=>ALL.push({n:g[0],
 const TOTAL=ALL.length,HALF=Math.ceil(TOTAL/2);
 const NAME={};ALL.forEach(g=>NAME[g.n]=g.name);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const RANKS=[[0,'Elf in Training'],[8,'Light Spotter'],[20,'Giant Scout'],[35,'Giant Tracker'],[50,'Giant Ranger'],[TOTAL,'Legend of the Giants']];
+const RANKS=[[0,'Elf in Training'],[8,'Light Spotter'],[20,'Giant Scout'],[35,'Giant Tracker'],[50,'Giant Ranger'],[TOTAL,'The Local']];
 const ICON={star:'<path d="M18 4l4 9 10 1-7.5 6.5L27 30l-9-5-9 5 2.5-9.5L4 14l10-1z"/>',bulb:'<path d="M18 4a9 9 0 0 0-5 16.5V25h10v-4.5A9 9 0 0 0 18 4zM13 28h10v3H13z"/>',glass:'<path d="M10 4h16l-3 14a5 5 0 0 1-10 0zM16 22h4v7h5v3H11v-3h5z"/>',moon:'<path d="M24 4a13 13 0 1 0 8 20A11 11 0 0 1 24 4z"/>',house:'<path d="M4 18L18 6l14 12h-4v12H8V18z"/>',crown:'<path d="M4 10l7 7 7-11 7 11 7-7-3 18H7z"/>',road:'<path d="M14 4h8l6 28H8zM17 8h2v5h-2zm0 8h2v5h-2zm0 8h2v5h-2z"/>'};
 const BADGES=[
  {id:'first',i:'bulb',t:'First Light',d:'Find your first Giant',ok:s=>s.n>=1},
@@ -384,7 +384,7 @@ addEventListener('resize',()=>{size();go()});document.addEventListener('visibili
 <canvas id="winC" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
 <div style="position:relative;max-width:420px"><svg viewBox="0 0 36 36" width="84" height="84" fill="#f2c46b" aria-hidden="true"><path d="M18 4l4 9 10 1-7.5 6.5L27 30l-9-5-9 5 2.5-9.5L4 14l10-1z"/></svg>
 <h2 id="winT" style="font:400 clamp(34px,9vw,52px)/1.05 'Libre Caslon Display',Georgia,serif;color:#f2c46b;margin:10px 0 12px">You Found Every Giant!</h2>
-<p style="font-size:18px;color:#eef2ef;margin:0 0 22px">Every Giant, Every Bonus. Happy Holidays from Sandwich!</p>
+<p style="font-size:18px;color:#eef2ef;margin:0 0 22px">Every Giant, Every Bonus. You're a Local!</p>
 <button id="winX" style="background:#f2c46b;color:#1b2a36;border:0;font-weight:700">Hooray!</button></div></div>
 <script>
 {const w=document.getElementById('win'),cv=document.getElementById('winC'),x=cv.getContext('2d');
