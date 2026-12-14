@@ -213,12 +213,17 @@ details[open] .chev{transform:rotate(180deg)}
 .set{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px}
 .set p{margin:0 0 8px}
 .rst{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.allrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:16px}
+.all{background:transparent;color:var(--gold);border:1.5px solid var(--gold);opacity:.5}
+.all:hover,.all:focus-visible{opacity:.8}
+.allrow p{flex:1 1 220px;margin:0;font-size:14px;color:var(--mute)}
 footer{padding:10px 0 44px;font-size:14px;color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);visibility:hidden;background:var(--gold);color:#3a2a08;padding:12px 20px;border-radius:14px;font-weight:700;transition:transform .3s;z-index:9;max-width:92vw;text-align:center}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 </style>
 <section><div class="w"><h2>Your Progress</h2>
 <button class="rst" id="rs">Reset My Progress</button>
+<div class="allrow"><button class="all" id="allBtn">Mark Everything Found</button><p>For parents: checks off every Giant, bonus sighting and bonus display at once, so you can cut the trip short. Reset My Progress undoes it.</p></div>
 </div></section>
 <footer><div class="w">There's no guarantee every Giant is currently displayed, lit or maintained by its owner. This is just a guide to help you along on your journey. Giants and sponsors are from the Sandwich Chamber of Commerce's 2026–27 Giants map; a few change each year, so check the Chamber's Giant Map at sandwichchamber.com. Most Giants light up at dusk, around 4:15 pm in December. Be kind to neighbors: don't stop in driveways.</div></footer>
 </div>
@@ -326,6 +331,8 @@ document.getElementById('legs').addEventListener('click',e=>{const b=e.target.cl
 document.getElementById('bAdd').addEventListener('click',()=>{if(st.b>=5){toast('Bonus maxed out at 5 sightings');return}st.b++;save();renderTop();toast('+5 bonus sighting')});
 let armed=0;const rs=document.getElementById('rs');rs.addEventListener('click',()=>{if(!armed){armed=1;rs.textContent='Tap again to erase everything';setTimeout(()=>{armed=0;rs.textContent='Reset My Progress'},4000);return}
  armed=0;rs.textContent='Reset My Progress';st.f={};st.b=0;st.gv=false;st.lt=false;save();render();toast('Progress reset')});
+let armedA=0;const ab=document.getElementById('allBtn');ab.addEventListener('click',()=>{if(!armedA){armedA=1;ab.textContent='Tap again to mark all found';setTimeout(()=>{armedA=0;ab.textContent='Mark Everything Found'},4000);return}
+ armedA=0;ab.textContent='Mark Everything Found';const t=Date.now();ALL.forEach(g=>{if(!st.f[g.n])st.f[g.n]=t});st.b=5;st.gv=true;st.lt=true;save();render();toast('Every Giant found. Great hunting!')});
 new ResizeObserver(drawString).observe(document.getElementById('str'));
 
 document.getElementById('ltBtn').addEventListener('click',()=>{st.lt=!st.lt;save();render();if(st.lt)toast('+25 · The Littlest Christmas Tree')});
