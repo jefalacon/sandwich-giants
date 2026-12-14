@@ -143,7 +143,7 @@ h1{font-size:clamp(34px,8vw,52px)}
 </style>
 <header><div class="w"><a class="home" href="#">← Back</a>
 <h1>Sandwich Giant Hunt</h1>
-<div class="rank"><b id="rk">Elf in Training</b><span class="mute">Spot a Giant, tap it on the list below, and you'll light a bulb. Find every one to earn Local status.</span></div>
+<div class="rank"><b id="rk">Elf in Training</b><span class="mute">Spot a Giant, tap it on <a href="#play" id="toRoutes" style="color:var(--gold)">the list below</a>, and you'll light a bulb. Find every one to earn Local status.</span></div>
 <svg id="str" role="img" aria-label="String of 65 bulbs, one per Giant"></svg>
 <div class="nums"><div><b id="nF">0</b><span>of 65 Giants</span></div><div><b id="nP">0</b><span>points</span></div><div><b id="nB">0</b><span>badges</span></div></div>
 <p class="next" id="nx"></p><div class="bar"><i id="br"></i></div>
@@ -159,6 +159,7 @@ section>h2{font-size:26px;margin-bottom:10px}
 .bd b{display:block;font-size:15px}
 .bd span{font-size:13px;color:var(--mute)}
 </style>
+<section><div class="w"><h2>Badges</h2><div class="badges" id="bds"></div></div></section>
 
 <style>
 details.leg{background:var(--card);border-radius:14px;margin:10px 0;overflow:hidden}
@@ -198,12 +199,10 @@ details[open] .chev{transform:rotate(180deg)}
 .g.gvb{border-color:var(--gold)}
 .g.gvb.on{background:var(--gold);border-color:var(--gold);color:#3a2a08}
 </style>
-<section><div class="w"><h2>The Routes</h2>
+<section id="routes"><div class="w"><h2>The Routes</h2>
 <p class="mute" style="margin:0 0 6px">The route and the game cover only Giants at businesses and public places like schools and churches; Giants marked as private residences are left out and are listed only on the <a href="https://www.sandwichchamber.com/giant-map.html" target="_blank" rel="noopener" style="color:var(--gold)">Chamber of Commerce's official map</a>. Two drives cover all 65 of them. Each opens in Google Maps with directions; it stops only where you have to turn off the main road, and the rest of the Giants line the roads in between. Drive 1 starts from wherever you are and Drive 2 starts where Drive 1 ends. <b>Passengers run the app:</b> tap a Giant when you see it lit up. <b>Drivers just drive</b> and help scout from behind the wheel; leave the phone to your passengers.</p>
 <div class="auto"><div><b>Auto Check-Off</b><span id="autoSt"></span></div><button id="autoBtn" class="pl" aria-pressed="false">Turn On</button></div>
 <div id="legs"></div></div></section>
-
-<section><div class="w"><h2>Badges</h2><div class="badges" id="bds"></div></div></section>
 
 <style>
 .bonus{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
@@ -342,6 +341,7 @@ let armed=0;const rs=document.getElementById('rs');rs.addEventListener('click',(
  armed=0;rs.textContent='Reset My Progress';st.f={};st.b=0;st.gv=false;st.lt=false;save();render();toast('Progress reset')});
 let armedA=0;const ab=document.getElementById('allBtn');ab.addEventListener('click',()=>{if(!armedA){armedA=1;ab.textContent='Tap again to mark all found';setTimeout(()=>{armedA=0;ab.textContent='Mark Everything Found'},4000);return}
  armedA=0;ab.textContent='Mark Everything Found';const t=Date.now();ALL.forEach(g=>{if(!st.f[g.n])st.f[g.n]=t});st.b=5;st.gv=true;st.lt=true;save();render();toast('Every Giant found. Great hunting!')});
+document.getElementById('toRoutes').addEventListener('click',e=>{e.preventDefault();document.getElementById('routes').scrollIntoView({behavior:'smooth',block:'start'})});
 new ResizeObserver(drawString).observe(document.getElementById('str'));
 
 document.getElementById('ltBtn').addEventListener('click',()=>{st.lt=!st.lt;save();render();if(st.lt)toast('+25 · The Littlest Christmas Tree')});
