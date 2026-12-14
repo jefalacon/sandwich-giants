@@ -2,12 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sandwich Giant Hunt</title>
 <meta name="claude:search" content="A game for finding the Sandwich Giants, the giant holiday light sculptures of Sandwich on Cape Cod, by car. Tap each Giant as you spot it to light a bulb, earn points, ranks and badges; progress is saved only on the player's own device; each leg of the route opens in Google Maps. Night-blue holiday look with a string of colored lights as the progress bar, like a scavenger hunt or bingo card.">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1b2a36;--card:#243747;--line:#33495a;--ink:#eef2ef;--mute:#b7c4c9;--gold:#f2c46b;--red:#c8424b;--grn:#8fc9b8;--sky:#9cc7d6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h1,h2,h3{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
 h1{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400!important}
 .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--grn);margin:6px 0 2px}
 .w{max-width:960px;margin:auto;padding:0 16px}
@@ -20,12 +20,12 @@ button{min-height:44px;border-radius:999px;border:0;padding:0 18px;font-weight:7
 </style></head><body>
 <style>
 #choose{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:28px 0;background:radial-gradient(ellipse at 70% 0,#2b4152,transparent 65%)}
-#choose h1{font-size:clamp(40px,10vw,64px);font-weight:800}
+#choose h1{font-size:clamp(40px,10vw,64px)}
 #choose .lede{color:var(--mute);max-width:52ch;margin:12px 0 4px;font-size:17px}
 .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
 .pick a{display:block;background:var(--card);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);border:2px solid transparent}
 .pick a:hover{border-color:var(--gold)}
-.pick a b{display:block;font:600 26px/1.1 "Libre Caslon Text",Georgia,serif;margin:10px 0 6px}
+.pick a b{display:block;font:400 26px/1.1 "Libre Caslon Display",Georgia,serif;margin:10px 0 6px}
 .pick a span{color:var(--mute)}
 .pick a em{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 18px;border-radius:999px;font-style:normal;font-weight:700;background:var(--gold);color:#3a2a08}
 .pick a.m em{background:var(--sky);color:#12303a}
@@ -79,10 +79,10 @@ button{min-height:44px;border-radius:999px;border:0;padding:0 18px;font-weight:7
 .tl{list-style:none;margin:18px 0 0;padding:0;border-left:2px solid #4a5d6b}
 .tl li{position:relative;padding:0 0 18px 22px}
 .tl li::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-.tl b{display:block;font:600 20px "Libre Caslon Text",Georgia,serif;color:var(--gold)}
+.tl b{display:block;font:400 20px "Libre Caslon Display",Georgia,serif;color:var(--gold)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
 .facts div{background:var(--card);border-radius:14px;padding:14px}
-.facts b{display:block;font:800 28px/1.1 "Libre Caslon Text",Georgia,serif;color:var(--sky)}
+.facts b{display:block;font:400 28px/1.1 "Libre Caslon Display",Georgia,serif;color:var(--sky)}
 .facts span{font-size:14px;color:var(--mute)}
 #about p{max-width:66ch}
 .abt{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 18px;border-radius:999px;background:var(--card);border:1.5px solid var(--gold);color:var(--gold);font-weight:700;text-decoration:none}
@@ -120,13 +120,13 @@ button{min-height:44px;border-radius:999px;border:0;padding:0 18px;font-weight:7
 <div id="game" hidden>
 <style>
 header{padding:26px 0 10px;background:radial-gradient(ellipse at 75% -10%,#2b4152,transparent 70%)}
-h1{font-size:clamp(34px,8vw,52px);font-weight:800}
+h1{font-size:clamp(34px,8vw,52px)}
 .rank{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:10px}
-.rank b{font:600 22px "Libre Caslon Text",Georgia,serif;color:var(--gold)}
+.rank b{font:400 22px "Libre Caslon Display",Georgia,serif;color:var(--gold)}
 #str{display:block;width:100%;height:170px;margin:8px 0 0}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 4px}
 .nums div{background:#16232d;border-radius:12px;padding:10px 12px}
-.nums b{display:block;font:800 30px/1 "Libre Caslon Text",Georgia,serif}
+.nums b{display:block;font:400 30px/1 "Libre Caslon Display",Georgia,serif}
 .nums span{font-size:13px;color:var(--mute)}
 .next{font-size:14px;color:var(--mute);margin:8px 0 0}
 .bar{height:8px;background:#16232d;border-radius:9px;overflow:hidden;margin-top:6px}
@@ -134,7 +134,7 @@ h1{font-size:clamp(34px,8vw,52px);font-weight:800}
 </style>
 <header><div class="w"><a class="home" href="#">← Back</a>
 <h1>Sandwich Giant Hunt</h1>
-<div class="rank"><b id="rk">Elf in training</b><span class="mute">Spot a Giant, tap it, light a bulb.</span></div>
+<div class="rank"><b id="rk">Elf in Training</b><span class="mute">Spot a Giant, tap it, light a bulb.</span></div>
 <svg id="str" role="img" aria-label="String of 64 bulbs, one per Giant"></svg>
 <div class="nums"><div><b id="nF">0</b><span>of 64 Giants</span></div><div><b id="nP">0</b><span>points</span></div><div><b id="nB">0</b><span>badges</span></div></div>
 <p class="next" id="nx"></p><div class="bar"><i id="br"></i></div>
@@ -202,7 +202,7 @@ details[open] .chev{transform:rotate(180deg)}
 #gvBtn[aria-pressed="true"],#ltBtn[aria-pressed="true"]{background:var(--grn);color:#13302a}
 </style>
 <section><div class="w"><h2>Bonus Sightings</h2>
-<div class="bonus"><p>About two dozen Giants marked as private residences aren't on the route; they're listed only on the Chamber of Commerce's official map. Spot one? Log it for 5 points (up to 25). View them from the road only.</p><div style="display:flex;gap:10px;align-items:center"><b id="bn" style="font:800 28px "Libre Caslon Text",Georgia,serif">0</b><span class="mute" style="font-size:14px">pts</span><button class="pl" id="bAdd">+ I Spotted One</button></div></div>
+<div class="bonus"><p>About two dozen Giants marked as private residences aren't on the route; they're listed only on the Chamber of Commerce's official map. Spot one? Log it for 5 points (up to 25). View them from the road only.</p><div style="display:flex;gap:10px;align-items:center"><b id="bn" style="font:400 28px 'Libre Caslon Display',Georgia,serif">0</b><span class="mute" style="font-size:14px">pts</span><button class="pl" id="bAdd">+ I Spotted One</button></div></div>
 <div class="bonus" style="margin-top:10px"><p><b>Gibbsville at Kayla's</b> · not a Giant, but a great light display. A family yard has turned into its own Christmas village here for over 50 years, at 339 Route 6A across from the end of Quaker Meetinghouse Rd. It's free to walk through, and the family collects canned goods for the Sandwich Food Pantry. Worth 25 points. <a href="https://www.google.com/maps/search/?api=1&amp;query=339+Route+6A%2C+East+Sandwich%2C+MA" target="_blank" rel="noopener" style="color:var(--gold)">Map</a></p><button class="pl" id="gvBtn" aria-pressed="false">We Visited</button></div>
 <div class="bonus" style="margin-top:10px"><p><b>The Littlest Christmas Tree</b> · not a Giant, but a Sandwich tradition. A small lit tree on Shawme Pond, seen from Water St by the Dexter Grist Mill. Its lighting each year comes with carols and a reading of the story. Worth 25 points. <a href="https://www.google.com/maps/search/?api=1&amp;query=Dexter+Grist+Mill%2C+Sandwich%2C+MA" target="_blank" rel="noopener" style="color:var(--gold)">Map</a></p><button class="pl" id="ltBtn" aria-pressed="false">We Saw It</button></div>
 </div></section>
@@ -272,12 +272,12 @@ const ALL=[];LEGS.forEach((l,i)=>l.s.forEach(s=>s.g.forEach(g=>ALL.push({n:g[0],
 const TOTAL=ALL.length,HALF=Math.ceil(TOTAL/2);
 const NAME={};ALL.forEach(g=>NAME[g.n]=g.name);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const RANKS=[[0,'Elf in training'],[8,'Light Spotter'],[20,'Giant Scout'],[35,'Giant Tracker'],[50,'Giant Ranger'],[TOTAL,'Legend of the Giants']];
+const RANKS=[[0,'Elf in Training'],[8,'Light Spotter'],[20,'Giant Scout'],[35,'Giant Tracker'],[50,'Giant Ranger'],[TOTAL,'Legend of the Giants']];
 const ICON={star:'<path d="M18 4l4 9 10 1-7.5 6.5L27 30l-9-5-9 5 2.5-9.5L4 14l10-1z"/>',bulb:'<path d="M18 4a9 9 0 0 0-5 16.5V25h10v-4.5A9 9 0 0 0 18 4zM13 28h10v3H13z"/>',glass:'<path d="M10 4h16l-3 14a5 5 0 0 1-10 0zM16 22h4v7h5v3H11v-3h5z"/>',moon:'<path d="M24 4a13 13 0 1 0 8 20A11 11 0 0 1 24 4z"/>',house:'<path d="M4 18L18 6l14 12h-4v12H8V18z"/>',crown:'<path d="M4 10l7 7 7-11 7 11 7-7-3 18H7z"/>',road:'<path d="M14 4h8l6 28H8zM17 8h2v5h-2zm0 8h2v5h-2zm0 8h2v5h-2z"/>'};
 const BADGES=[
  {id:'first',i:'bulb',t:'First Light',d:'Find your first Giant',ok:s=>s.n>=1},
  {id:'orig',i:'glass',t:'The Original',d:'Find Moto San, the very first Giant (1998)',ok:s=>s.f[15]},
- ...LEGS.map((l,i)=>({id:'leg'+i,i:'road',t:'Drive '+(i+1)+' done',d:l.t,ok:s=>s.legDone[i]})),
+ ...LEGS.map((l,i)=>({id:'leg'+i,i:'road',t:'Drive '+(i+1)+' Done',d:l.t,ok:s=>s.legDone[i]})),
  {id:'half',i:'star',t:'Halfway There',d:'Find '+HALF+' Giants',ok:s=>s.n>=HALF},
  {id:'owl',i:'moon',t:'Night Owl',d:'Find a Giant after 8 pm',ok:s=>s.owl},
  {id:'bonus',i:'house',t:'Sharp Eyes',d:'Log 5 bonus sightings',ok:s=>s.b>=5},
