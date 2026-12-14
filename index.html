@@ -2,12 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sandwich Giant Hunt</title>
 <meta name="claude:search" content="A game for finding the Sandwich Giants, the giant holiday light sculptures of Sandwich on Cape Cod, by car. Tap each Giant as you spot it to light a bulb, earn points, ranks and badges; progress is saved only on the player's own device; each leg of the route opens in Google Maps. Night-blue holiday look with a string of colored lights as the progress bar, like a scavenger hunt or bingo card.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1a2e;--card:#132b4a;--line:#24426b;--ink:#f3efe4;--mute:#a9b7c9;--gold:#ffc94d;--red:#ff6b5a;--grn:#7fd99a;--sky:#8fd3ff}
+:root{color-scheme:dark;--bg:#1b2a36;--card:#243747;--line:#33495a;--ink:#eef2ef;--mute:#b7c4c9;--gold:#f2c46b;--red:#c8424b;--grn:#8fc9b8;--sky:#9cc7d6}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+h1{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400!important}
+.kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--grn);margin:6px 0 2px}
 .w{max-width:960px;margin:auto;padding:0 16px}
 button,input{font:inherit}
 button{min-height:44px;border-radius:999px;border:0;padding:0 18px;font-weight:700;cursor:pointer}
@@ -17,47 +19,48 @@ button{min-height:44px;border-radius:999px;border:0;padding:0 18px;font-weight:7
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#choose{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:28px 0;background:radial-gradient(ellipse at 70% 0,#244a7a,transparent 65%)}
+#choose{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:28px 0;background:radial-gradient(ellipse at 70% 0,#2b4152,transparent 65%)}
 #choose h1{font-size:clamp(40px,10vw,64px);font-weight:800}
 #choose .lede{color:var(--mute);max-width:52ch;margin:12px 0 4px;font-size:17px}
 .pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
 .pick a{display:block;background:var(--card);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);border:2px solid transparent}
 .pick a:hover{border-color:var(--gold)}
-.pick a b{display:block;font:600 26px/1.1 Fraunces,serif;margin:10px 0 6px}
+.pick a b{display:block;font:600 26px/1.1 "Libre Caslon Text",Georgia,serif;margin:10px 0 6px}
 .pick a span{color:var(--mute)}
-.pick a em{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 18px;border-radius:999px;font-style:normal;font-weight:700;background:var(--gold);color:#1a1300}
-.pick a.m em{background:var(--sky);color:#06243a}
-.pick a.c em{background:var(--grn);color:#08210f}
+.pick a em{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 18px;border-radius:999px;font-style:normal;font-weight:700;background:var(--gold);color:#3a2a08}
+.pick a.m em{background:var(--sky);color:#12303a}
+.pick a.c em{background:var(--grn);color:#13302a}
 .pick svg{width:44px;height:44px}
 #cstr{display:block;width:100%;height:60px}
 .home{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-bottom:10px;border-radius:999px;background:var(--card);border:1.5px solid var(--gold);color:var(--gold);text-decoration:none;font-weight:700}
-.home:hover{background:var(--gold);color:#1a1300}
+.home:hover{background:var(--gold);color:#3a2a08}
 </style>
 <div id="choose" hidden><div class="w">
 <svg id="cstr" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="kick">Sandwich, Cape Cod · Since 1639</div>
 <h1>The Sandwich Giants</h1>
 <p class="lede">91 giant light sculptures glow across Sandwich this season, and the artist has built more than 150 across the Cape. See where they are, check the Chamber's official map, or turn the drive into a hunt.</p>
 <div class="pick">
-<a class="m" href="#map"><svg viewBox="0 0 36 36" fill="#8fd3ff"><path d="M18 3a10 10 0 0 0-10 10c0 7.5 10 20 10 20s10-12.5 10-20A10 10 0 0 0 18 3zm0 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg><b>See the Map</b><span>Every Giant at a business or public place, ready to open in Google Maps. No game, just the lights.</span><br><em>Show Me the Map</em></a>
-<a href="#play"><svg viewBox="0 0 36 36" fill="#ffc94d"><path d="M18 4l4 9 10 1-7.5 6.5L27 30l-9-5-9 5 2.5-9.5L4 14l10-1z"/></svg><b>Play Giant Hunt</b><span>Follow the route, tap each Giant you spot, and earn points and badges. Your progress stays on your phone.</span><br><em>Start the Hunt</em></a>
-<a class="c" href="https://www.sandwichchamber.com/giant-map.html" target="_blank" rel="noopener"><svg viewBox="0 0 36 36" fill="#7fd99a"><path d="M8 3h14l7 7v23H8zm13 1v7h7M12 17h12v2H12zm0 5h12v2H12zm0 5h8v2h-8z"/></svg><b>The Chamber's Official Map</b><span>This season's Giant map and full list from the Sandwich Chamber of Commerce, including the Giants marked as private residences, which you'll find only there.</span><br><em>Open the Chamber Map</em></a>
+<a class="m" href="#map"><svg viewBox="0 0 36 36" fill="#9cc7d6"><path d="M18 3a10 10 0 0 0-10 10c0 7.5 10 20 10 20s10-12.5 10-20A10 10 0 0 0 18 3zm0 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg><b>See the Map</b><span>Every Giant at a business or public place, ready to open in Google Maps. No game, just the lights.</span><br><em>Show Me the Map</em></a>
+<a href="#play"><svg viewBox="0 0 36 36" fill="#f2c46b"><path d="M18 4l4 9 10 1-7.5 6.5L27 30l-9-5-9 5 2.5-9.5L4 14l10-1z"/></svg><b>Play Giant Hunt</b><span>Follow the route, tap each Giant you spot, and earn points and badges. Your progress stays on your phone.</span><br><em>Start the Hunt</em></a>
+<a class="c" href="https://www.sandwichchamber.com/giant-map.html" target="_blank" rel="noopener"><svg viewBox="0 0 36 36" fill="#8fc9b8"><path d="M8 3h14l7 7v23H8zm13 1v7h7M12 17h12v2H12zm0 5h12v2H12zm0 5h8v2h-8z"/></svg><b>The Chamber's Official Map</b><span>This season's Giant map and full list from the Sandwich Chamber of Commerce, including the Giants marked as private residences, which you'll find only there.</span><br><em>Open the Chamber Map</em></a>
 </div><a class="abt" href="#about">About the Giants: How It All Started</a></div></div>
 
 <style>
 #mapv header h1{font-size:clamp(32px,7vw,46px)}
 .full{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:16px;margin:14px 0 4px}
 .full p{margin:0;flex:1 1 260px}
-.full a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sky);color:#06243a;font-weight:700;text-decoration:none}
+.full a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sky);color:#12303a;font-weight:700;text-decoration:none}
 .area{margin:22px 0 0}
 .area h2{font-size:22px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
-.area h2 a{font:600 14px "Hanken Grotesk",sans-serif;color:var(--gold)}
+.area h2 a{font:600 14px "Work Sans",sans-serif;color:var(--gold)}
 .pins{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .pins li{display:flex;gap:6px}
 .pins a{display:flex;gap:10px;align-items:center;min-height:52px;background:var(--card);border-radius:12px;padding:8px 12px;color:var(--ink);text-decoration:none}
 .pins li>a:first-child{flex:1}
 .pins a.gl{flex:none;width:48px;padding:0;justify-content:center;color:var(--gold)}
 .pins a:hover{outline:1.5px solid var(--sky)}
-.pins i{flex:none;width:34px;height:34px;border-radius:50%;background:#0b1a2e;display:grid;place-items:center;font:700 13px "Hanken Grotesk";font-style:normal;color:var(--sky)}
+.pins i{flex:none;width:34px;height:34px;border-radius:50%;background:#16232d;display:grid;place-items:center;font:700 13px "Work Sans";font-style:normal;color:var(--sky)}
 .pins small{display:block;color:var(--mute);font-size:13px}
 </style>
 <div id="mapv" hidden>
@@ -67,23 +70,23 @@ button{min-height:44px;border-radius:999px;border:0;padding:0 18px;font-weight:7
 <div class="full" id="fullmap" hidden><p><b>All 64 Giants on One Map.</b> Opens the full pinned map in Google Maps.</p><a id="fullA" href="#" target="_blank" rel="noopener">Open the Full Map</a></div>
 </div></header>
 <div class="w" id="areas"></div>
-<div class="w" style="padding:24px 16px 40px"><a class="go" href="#play" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#1a1300;font-weight:700;text-decoration:none">Turn It Into a Hunt →</a>
+<div class="w" style="padding:24px 16px 40px"><a class="go" href="#play" style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#3a2a08;font-weight:700;text-decoration:none">Turn It Into a Hunt →</a>
 <p class="mute" style="font-size:14px">About two dozen more Giants are marked as private residences. You'll find those only on the <a href="https://www.sandwichchamber.com/giant-map.html" target="_blank" rel="noopener" style="color:var(--gold)">Chamber of Commerce's official map</a>, so they aren't pinned here. A few on the Chamber's list (the Kiwanis Angels, the Star of Bethlehem and Star Farm's North Star) have no published address yet either.</p></div>
 </div>
 
 <style>
 #about h1{font-size:clamp(32px,7vw,46px)}
-.tl{list-style:none;margin:18px 0 0;padding:0;border-left:2px solid #3a516f}
+.tl{list-style:none;margin:18px 0 0;padding:0;border-left:2px solid #4a5d6b}
 .tl li{position:relative;padding:0 0 18px 22px}
 .tl li::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-.tl b{display:block;font:600 20px Fraunces,serif;color:var(--gold)}
+.tl b{display:block;font:600 20px "Libre Caslon Text",Georgia,serif;color:var(--gold)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
 .facts div{background:var(--card);border-radius:14px;padding:14px}
-.facts b{display:block;font:800 28px/1.1 Fraunces,serif;color:var(--sky)}
+.facts b{display:block;font:800 28px/1.1 "Libre Caslon Text",Georgia,serif;color:var(--sky)}
 .facts span{font-size:14px;color:var(--mute)}
 #about p{max-width:66ch}
 .abt{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 18px;border-radius:999px;background:var(--card);border:1.5px solid var(--gold);color:var(--gold);font-weight:700;text-decoration:none}
-.abt:hover{background:var(--gold);color:#1a1300}
+.abt:hover{background:var(--gold);color:#3a2a08}
 </style>
 <div id="about" hidden>
 <header><div class="w"><a class="home" href="#">← Back</a>
@@ -116,17 +119,17 @@ button{min-height:44px;border-radius:999px;border:0;padding:0 18px;font-weight:7
 
 <div id="game" hidden>
 <style>
-header{padding:26px 0 10px;background:radial-gradient(ellipse at 75% -10%,#244a7a,transparent 70%)}
+header{padding:26px 0 10px;background:radial-gradient(ellipse at 75% -10%,#2b4152,transparent 70%)}
 h1{font-size:clamp(34px,8vw,52px);font-weight:800}
 .rank{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:10px}
-.rank b{font:600 22px Fraunces,serif;color:var(--gold)}
+.rank b{font:600 22px "Libre Caslon Text",Georgia,serif;color:var(--gold)}
 #str{display:block;width:100%;height:170px;margin:8px 0 0}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 4px}
-.nums div{background:#0f2340;border-radius:12px;padding:10px 12px}
-.nums b{display:block;font:800 30px/1 Fraunces,serif}
+.nums div{background:#16232d;border-radius:12px;padding:10px 12px}
+.nums b{display:block;font:800 30px/1 "Libre Caslon Text",Georgia,serif}
 .nums span{font-size:13px;color:var(--mute)}
 .next{font-size:14px;color:var(--mute);margin:8px 0 0}
-.bar{height:8px;background:#0f2340;border-radius:9px;overflow:hidden;margin-top:6px}
+.bar{height:8px;background:#16232d;border-radius:9px;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--grn));width:0;transition:width .5s}
 </style>
 <header><div class="w"><a class="home" href="#">← Back</a>
@@ -160,8 +163,8 @@ summary::-webkit-details-marker{display:none}
 .auto>div{flex:1 1 220px}
 .auto b{display:block}
 .auto span{font-size:14px;color:var(--mute)}
-.auto button[aria-pressed="true"]{background:var(--grn);color:#08210f}
-#geoDlg{position:fixed;inset:0;background:rgba(5,12,24,.85);display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
+.auto button[aria-pressed="true"]{background:var(--grn);color:#13302a}
+#geoDlg{position:fixed;inset:0;background:rgba(14,22,29,.88);display:grid;place-items:center;padding:16px;z-index:20;overflow:auto}
 #geoDlg .box{background:var(--card);border-radius:18px;padding:20px;max-width:460px}
 #geoDlg h3{font-size:22px;margin-bottom:8px}
 #geoDlg p{margin:0}
@@ -170,10 +173,10 @@ summary::-webkit-details-marker{display:none}
 #geoDlg .btns{display:flex;gap:10px;flex-wrap:wrap}
 .ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .ring{width:46px;height:46px;flex:none}
-.chev{flex:none;width:40px;height:40px;border-radius:50%;background:#0b1a2e;display:grid;place-items:center;transition:transform .2s}
+.chev{flex:none;width:40px;height:40px;border-radius:50%;background:#16232d;display:grid;place-items:center;transition:transform .2s}
 details[open] .chev{transform:rotate(180deg)}
 .legb{padding:0 16px 16px}
-.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#1a1300;font-weight:700;text-decoration:none;margin:0 0 10px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#3a2a08;font-weight:700;text-decoration:none;margin:0 0 10px}
 .stop{border-top:1px solid var(--line);padding:10px 0}
 .stop p{margin:0 0 6px;font-size:14px;color:var(--mute)}
 .stop .sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -181,11 +184,11 @@ details[open] .chev{transform:rotate(180deg)}
 .webs a{color:var(--gold);font-weight:600;text-decoration:none}
 .stop p b{color:var(--ink);font-size:15px}
 .gs{display:flex;flex-wrap:wrap;gap:8px}
-.g{background:#0b1a2e;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding:0 14px;text-align:start}
-.g.on{background:var(--grn);border-color:var(--grn);color:#08210f}
+.g{background:#16232d;color:var(--ink);border:1.5px solid var(--line);font-weight:600;padding:0 14px;text-align:start}
+.g.on{background:var(--grn);border-color:var(--grn);color:#13302a}
 .g small{opacity:.7;font-weight:400;margin-inline-end:4px}
 .g.gvb{border-color:var(--gold)}
-.g.gvb.on{background:var(--gold);border-color:var(--gold);color:#1a1300}
+.g.gvb.on{background:var(--gold);border-color:var(--gold);color:#3a2a08}
 </style>
 <section><div class="w"><h2>The Route</h2>
 <p class="mute" style="margin:0 0 6px">The route and the game cover only Giants at businesses and public places like schools and churches; Giants marked as private residences are left out and are listed only on the <a href="https://www.sandwichchamber.com/giant-map.html" target="_blank" rel="noopener" style="color:var(--gold)">Chamber of Commerce's official map</a>. Two drives cover all 64 of them. Each opens in Google Maps with directions; it stops only where you have to turn off the main road, and the rest of the Giants line the roads in between. Drive 1 starts from wherever you are and Drive 2 starts where Drive 1 ends. Tap a Giant when you see it lit up.</p>
@@ -195,11 +198,11 @@ details[open] .chev{transform:rotate(180deg)}
 <style>
 .bonus{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .bonus p{margin:0;flex:1 1 260px}
-.pl{background:var(--sky);color:#06243a}
-#gvBtn[aria-pressed="true"]{background:var(--grn);color:#08210f}
+.pl{background:var(--sky);color:#12303a}
+#gvBtn[aria-pressed="true"]{background:var(--grn);color:#13302a}
 </style>
 <section><div class="w"><h2>Bonus Sightings</h2>
-<div class="bonus"><p>About two dozen Giants marked as private residences aren't on the route; they're listed only on the Chamber of Commerce's official map. Spot one? Log it for 5 points (up to 25). View them from the road only.</p><div style="display:flex;gap:10px;align-items:center"><b id="bn" style="font:800 28px Fraunces,serif">0</b><span class="mute" style="font-size:14px">pts</span><button class="pl" id="bAdd">+ I Spotted One</button></div></div>
+<div class="bonus"><p>About two dozen Giants marked as private residences aren't on the route; they're listed only on the Chamber of Commerce's official map. Spot one? Log it for 5 points (up to 25). View them from the road only.</p><div style="display:flex;gap:10px;align-items:center"><b id="bn" style="font:800 28px "Libre Caslon Text",Georgia,serif">0</b><span class="mute" style="font-size:14px">pts</span><button class="pl" id="bAdd">+ I Spotted One</button></div></div>
 <div class="bonus" style="margin-top:10px"><p><b>Gibbsville at Kayla's</b> · not a Giant, but a great light display. A family yard has turned into its own Christmas village here for over 50 years, at 339 Route 6A across from the end of Quaker Meetinghouse Rd. It's free to walk through, and the family collects canned goods for the Sandwich Food Pantry. Worth 25 points. <a href="https://www.google.com/maps/search/?api=1&amp;query=339+Route+6A%2C+East+Sandwich%2C+MA" target="_blank" rel="noopener" style="color:var(--gold)">Map</a></p><button class="pl" id="gvBtn" aria-pressed="false">We Visited</button></div>
 </div></section>
 
@@ -209,7 +212,7 @@ details[open] .chev{transform:rotate(180deg)}
 .set p{margin:0 0 8px}
 .rst{background:transparent;color:var(--red);border:1.5px solid var(--red)}
 footer{padding:10px 0 44px;font-size:14px;color:var(--mute)}
-#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);visibility:hidden;background:var(--gold);color:#1a1300;padding:12px 20px;border-radius:14px;font-weight:700;transition:transform .3s;z-index:9;max-width:92vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,200%);visibility:hidden;background:var(--gold);color:#3a2a08;padding:12px 20px;border-radius:14px;font-weight:700;transition:transform .3s;z-index:9;max-width:92vw;text-align:center}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 </style>
 <section><div class="w"><h2>Your Progress</h2>
@@ -294,22 +297,22 @@ function calc(){const n=Object.keys(st.f).length;const legDone=LEGS.map((l,i)=>A
 function legUrl(i){const a=LEGS[i].a.slice();
  const q=new URLSearchParams({api:'1',travelmode:'driving'});if(i>0)q.set('origin',a.shift());q.set('destination',a.pop());if(a.length)q.set('waypoints',a.join('|'));
  return 'https://www.google.com/maps/dir/?'+q.toString()}
-const ring=(d,t)=>{const r=19,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="${r}" fill="none" stroke="#24426b" stroke-width="5"/><circle cx="23" cy="23" r="${r}" fill="none" stroke="${d===t?'#7fd99a':'#ffc94d'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*d/t} ${c}" transform="rotate(-90 23 23)"/><text x="23" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#f3efe4">${d}/${t}</text></svg>`};
+const ring=(d,t)=>{const r=19,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="${r}" fill="none" stroke="#33495a" stroke-width="5"/><circle cx="23" cy="23" r="${r}" fill="none" stroke="${d===t?'#8fc9b8':'#f2c46b'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${c*d/t} ${c}" transform="rotate(-90 23 23)"/><text x="23" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#eef2ef">${d}/${t}</text></svg>`};
 function renderLegs(){const open=[...document.querySelectorAll('details.leg')].map(d=>d.open);
  const firstOpen=LEGS.findIndex((l,i)=>!ALL.filter(g=>g.leg===i).every(g=>st.f[g.n]));
  document.getElementById('legs').innerHTML=LEGS.map((l,i)=>{const gs=ALL.filter(g=>g.leg===i),d=gs.filter(g=>st.f[g.n]).length;
   const isOpen=open.length?open[i]:false;
-  return `<details class="leg" ${isOpen?'open':''}><summary>${ring(d,gs.length)}<div class="lg"><h3>Drive ${i+1}: ${esc(l.t)}</h3><span>${gs.length} Giants</span></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="#ffc94d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary><div class="legb"><a class="go" href="${esc(legUrl(i))}" target="_blank" rel="noopener">Open Drive ${i+1} in Google Maps</a>${l.s.map(s=>`<div class="stop">${stopHead(s)}<div class="gs">${s.g.map(g=>`<button class="g ${st.f[g[0]]?'on':''}" data-n="${g[0]}" aria-pressed="${!!st.f[g[0]]}"><small>#${g[0]}</small>${esc(g[1])}</button>`).join('')}${s.x?`<button class="g gvb ${st.gv?'on':''}" data-gv="1" aria-pressed="${!!st.gv}"><small>Bonus</small>Gibbsville at Kayla's</button>`:''}</div></div>`).join('')}</div></details>`}).join('')}
+  return `<details class="leg" ${isOpen?'open':''}><summary>${ring(d,gs.length)}<div class="lg"><h3>Drive ${i+1}: ${esc(l.t)}</h3><span>${gs.length} Giants</span></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="#f2c46b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary><div class="legb"><a class="go" href="${esc(legUrl(i))}" target="_blank" rel="noopener">Open Drive ${i+1} in Google Maps</a>${l.s.map(s=>`<div class="stop">${stopHead(s)}<div class="gs">${s.g.map(g=>`<button class="g ${st.f[g[0]]?'on':''}" data-n="${g[0]}" aria-pressed="${!!st.f[g[0]]}"><small>#${g[0]}</small>${esc(g[1])}</button>`).join('')}${s.x?`<button class="g gvb ${st.gv?'on':''}" data-gv="1" aria-pressed="${!!st.gv}"><small>Bonus</small>Gibbsville at Kayla's</button>`:''}</div></div>`).join('')}</div></details>`}).join('')}
 function drawString(){const svg=document.getElementById('str'),W=svg.clientWidth||600,H=170;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const rows=W<520?4:2,per=Math.ceil(TOTAL/rows),cols=['#ff6b5a','#ffc94d','#7fd99a','#8fd3ff','#ffffff'];let o='';
- const rh=H/rows;for(let r=0;r<rows;r++){const y0=rh*r+10;let p=`M0 ${y0}`;for(let k=0;k<=per;k++){const x=k*W/per;p+=` Q${x+W/per/2} ${y0+rh*0.42} ${x+W/per} ${y0}`}o+=`<path d="${p}" fill="none" stroke="#3a516f" stroke-width="1.5"/>`}
+ const rows=W<520?4:2,per=Math.ceil(TOTAL/rows),cols=['#c8424b','#f2c46b','#8fc9b8','#9cc7d6','#f4efe4'];let o='';
+ const rh=H/rows;for(let r=0;r<rows;r++){const y0=rh*r+10;let p=`M0 ${y0}`;for(let k=0;k<=per;k++){const x=k*W/per;p+=` Q${x+W/per/2} ${y0+rh*0.42} ${x+W/per} ${y0}`}o+=`<path d="${p}" fill="none" stroke="#4a5d6b" stroke-width="1.5"/>`}
  ALL.forEach((g,i)=>{const r=Math.floor(i/per),k=i%per,x=(k+.5)*W/per,y=rh*r+10+rh*0.21+2,on=st.f[g.n],c=cols[i%5];
-  o+=`<g>${on?`<circle cx="${x}" cy="${y+9}" r="13" fill="${c}" opacity=".28"/>`:''}<rect x="${x-2.5}" y="${y-2}" width="5" height="5" fill="#5b6e88"/><ellipse cx="${x}" cy="${y+9}" rx="5.5" ry="8" fill="${on?c:'#1b3354'}" stroke="${on?c:'#33507a'}"><title>#${g.n} ${esc(g.name)}${on?' (found)':''}</title></ellipse></g>`});svg.innerHTML=o}
+  o+=`<g>${on?`<circle cx="${x}" cy="${y+9}" r="13" fill="${c}" opacity=".28"/>`:''}<rect x="${x-2.5}" y="${y-2}" width="5" height="5" fill="#6b7d89"/><ellipse cx="${x}" cy="${y+9}" rx="5.5" ry="8" fill="${on?c:'#2a3c4a'}" stroke="${on?c:'#3d5263'}"><title>#${g.n} ${esc(g.name)}${on?' (found)':''}</title></ellipse></g>`});svg.innerHTML=o}
 function renderTop(){const s=calc();document.getElementById('nF').textContent=s.n;document.getElementById('nP').textContent=s.pts;document.getElementById('nB').textContent=s.nb;document.getElementById('bn').textContent=st.b*5;const gb=document.getElementById('gvBtn');gb.textContent=st.gv?'Visited ✓':'We Visited';gb.setAttribute('aria-pressed',st.gv);
  let ri=0;RANKS.forEach((r,i)=>{if(s.n>=r[0])ri=i});document.getElementById('rk').textContent=RANKS[ri][1];
  const nx=RANKS[ri+1];document.getElementById('nx').textContent=nx?`${nx[0]-s.n} more Giant${nx[0]-s.n===1?'':'s'} to become ${nx[1]}`:'You found every Giant on the route. Legendary.';
  document.getElementById('br').style.width=(s.n/TOTAL*100)+'%';
- document.getElementById('bds').innerHTML=BADGES.map(b=>`<div class="bd ${b.ok(s)?'on':''}"><svg viewBox="0 0 36 36" fill="${b.ok(s)?'#ffc94d':'#5b6e88'}">${ICON[b.i]}</svg><b>${esc(b.t)}</b><span>${esc(b.d)}</span></div>`).join('');drawString();return s}
+ document.getElementById('bds').innerHTML=BADGES.map(b=>`<div class="bd ${b.ok(s)?'on':''}"><svg viewBox="0 0 36 36" fill="${b.ok(s)?'#f2c46b':'#6b7d89'}">${ICON[b.i]}</svg><b>${esc(b.t)}</b><span>${esc(b.d)}</span></div>`).join('');drawString();return s}
 function render(){renderTop();renderLegs()}
 let tt;const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
 document.getElementById('legs').addEventListener('click',e=>{const b=e.target.closest('.g');if(!b)return;if(b.dataset.gv){st.gv=!st.gv;save();render();if(st.gv)toast('+25 · Gibbsville at Kayla\'s');return}const n=+b.dataset.n;const before=calc();
@@ -328,7 +331,7 @@ const MYMAPS='';
 if(MYMAPS.startsWith('https://')){document.getElementById('fullmap').hidden=false;document.getElementById('fullA').href=MYMAPS}
 const q=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
 document.getElementById('areas').innerHTML=LEGS.map((l,i)=>`<div class="area"><h2>${esc(l.t)} <a href="${esc(legUrl(i))}" target="_blank" rel="noopener">Directions for This Stretch</a></h2><ul class="pins">${l.s.flatMap(s=>s.g.map(g=>`<li><a href="${esc(q(g[2]))}" target="_blank" rel="noopener"><i>${g[0]}</i><span>${esc(g[1])}<small>${esc(SITE[g[0]]?SITE[g[0]][0]:(SPN[g[0]]||s.n))}</small></span></a>${SITE[g[0]]?`<a class="gl" href="${esc(SITE[g[0]][1])}" target="_blank" rel="noopener" aria-label="Website: ${esc(SITE[g[0]][0])}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>`:''}</li>`)).join('')}</ul></div>`).join('');
-{const c=['#ff6b5a','#ffc94d','#7fd99a','#8fd3ff','#ffffff'];let o='<path d="M0 6 Q37 40 75 6 T150 6 T225 6 T300 6 T375 6 T450 6 T525 6 T600 6" fill="none" stroke="#3a516f" stroke-width="1.5"/>';for(let k=0;k<16;k++){const x=18.75+k*37.5,y=k%2?10:24;o+=`<ellipse cx="${x}" cy="${y+8}" rx="5" ry="7" fill="${c[k%5]}"/>`}document.getElementById('cstr').innerHTML=o}
+{const c=['#c8424b','#f2c46b','#8fc9b8','#9cc7d6','#f4efe4'];let o='<path d="M0 6 Q37 40 75 6 T150 6 T225 6 T300 6 T375 6 T450 6 T525 6 T600 6" fill="none" stroke="#4a5d6b" stroke-width="1.5"/>';for(let k=0;k<16;k++){const x=18.75+k*37.5,y=k%2?10:24;o+=`<ellipse cx="${x}" cy="${y+8}" rx="5" ry="7" fill="${c[k%5]}"/>`}document.getElementById('cstr').innerHTML=o}
 function route(){const h=location.hash.slice(1);const v=h==='map'?'mapv':h==='play'?'game':h==='about'?'about':'choose';['choose','mapv','game','about'].forEach(id=>document.getElementById(id).hidden=id!==v);window.scrollTo(0,0);if(v==='game')drawString()}
 addEventListener('hashchange',route);route();
 
