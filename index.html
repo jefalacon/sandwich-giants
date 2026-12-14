@@ -199,11 +199,12 @@ details[open] .chev{transform:rotate(180deg)}
 .bonus{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .bonus p{margin:0;flex:1 1 260px}
 .pl{background:var(--sky);color:#12303a}
-#gvBtn[aria-pressed="true"]{background:var(--grn);color:#13302a}
+#gvBtn[aria-pressed="true"],#ltBtn[aria-pressed="true"]{background:var(--grn);color:#13302a}
 </style>
 <section><div class="w"><h2>Bonus Sightings</h2>
 <div class="bonus"><p>About two dozen Giants marked as private residences aren't on the route; they're listed only on the Chamber of Commerce's official map. Spot one? Log it for 5 points (up to 25). View them from the road only.</p><div style="display:flex;gap:10px;align-items:center"><b id="bn" style="font:800 28px "Libre Caslon Text",Georgia,serif">0</b><span class="mute" style="font-size:14px">pts</span><button class="pl" id="bAdd">+ I Spotted One</button></div></div>
 <div class="bonus" style="margin-top:10px"><p><b>Gibbsville at Kayla's</b> · not a Giant, but a great light display. A family yard has turned into its own Christmas village here for over 50 years, at 339 Route 6A across from the end of Quaker Meetinghouse Rd. It's free to walk through, and the family collects canned goods for the Sandwich Food Pantry. Worth 25 points. <a href="https://www.google.com/maps/search/?api=1&amp;query=339+Route+6A%2C+East+Sandwich%2C+MA" target="_blank" rel="noopener" style="color:var(--gold)">Map</a></p><button class="pl" id="gvBtn" aria-pressed="false">We Visited</button></div>
+<div class="bonus" style="margin-top:10px"><p><b>The Littlest Christmas Tree</b> · not a Giant, but a Sandwich tradition. A small lit tree on Shawme Pond, the village mill pond, seen from Water St by the Dexter Grist Mill. Its lighting each year comes with carols and a reading of the story. Worth 25 points. <a href="https://www.google.com/maps/search/?api=1&amp;query=Dexter+Grist+Mill%2C+Sandwich%2C+MA" target="_blank" rel="noopener" style="color:var(--gold)">Map</a></p><button class="pl" id="ltBtn" aria-pressed="false">We Saw It</button></div>
 </div></section>
 
 
@@ -245,7 +246,7 @@ const LEGS=[
  {"n":"Route 6A East to Town Neck Rd","w":"Drive-by · Classy Cuts, Fire HQ, Sotheby's","g":[[46,"Scissor Snowflake","105 Route 6A, Sandwich, MA"],[25,"Fireman with Hose","115 Route 6A, Sandwich, MA"],[77,"Holly Homes","134 Route 6A, Sandwich, MA"]]},
  {"n":"Town Neck Rd","w":"Stop · Tree House Brewing, 98 Town Neck Rd","g":[[82,"Julius Shark","98 Town Neck Rd, Sandwich, MA"]]},
  {"n":"Jarves St","w":"Stop · Beth's Bakery, then past the Belfry Inn","g":[[37,"Chesterton","16 Jarves St, Sandwich, MA"],[10,"The Innkeeper","6 Jarves St, Sandwich, MA"]]},
- {"n":"Main St, Heading West","w":"Drive-by · St. John's, Dan'l Webster Inn, Weather Store, Library, First Church, Glass Museum, Dunbar House","g":[[5,"Episcopal Shield","159 Main St, Sandwich, MA"],[3,"Daniel Webster","149 Main St, Sandwich, MA"],[4,"Old Man Winter","146 Main St, Sandwich, MA"],[23,"Power Reader","142 Main St, Sandwich, MA"],[28,"Rainbow Dove","136 Main St, Sandwich, MA"],[2,"Dolphin Candlestick","129 Main St, Sandwich, MA"],[14,"Rose of the Tearoom","1 Water St, Sandwich, MA"]]},
+ {"n":"Main St, Heading West","w":"Drive-by · St. John's, Dan'l Webster Inn, Weather Store, Library, First Church, Glass Museum, Dunbar House. Then look out over Shawme Pond by the grist mill for the Littlest Christmas Tree (bonus)","y":1,"g":[[5,"Episcopal Shield","159 Main St, Sandwich, MA"],[3,"Daniel Webster","149 Main St, Sandwich, MA"],[4,"Old Man Winter","146 Main St, Sandwich, MA"],[23,"Power Reader","142 Main St, Sandwich, MA"],[28,"Rainbow Dove","136 Main St, Sandwich, MA"],[2,"Dolphin Candlestick","129 Main St, Sandwich, MA"],[14,"Rose of the Tearoom","1 Water St, Sandwich, MA"]]},
  {"n":"Heritage Museums & Gardens","w":"Stop · 67 Grove St","g":[[6,"Carousel Horse","67 Grove St, Sandwich, MA"]]},
  {"n":"Main St, Heading East","w":"Back through the village to Speclines, 190 Main St","g":[[43,"Masonic Symbol","175 Main St, Sandwich, MA"],[74,"Home Is Where the Heart Is","176 Main St, Sandwich, MA"],[34,"Lamplighter","190 Main St, Sandwich, MA"]]}]},
 {"t":"East Sandwich, QMH, Forestdale, and 130","a":["190 Main St, Sandwich, MA","339 Route 6A, East Sandwich, MA","551 Route 6A, East Sandwich, MA","85 Old County Rd, East Sandwich, MA","365 Quaker Meetinghouse Rd, East Sandwich, MA","260 Quaker Meetinghouse Rd, East Sandwich, MA","70 Country Club Rd, Sandwich, MA","64 Quaker Meetinghouse Rd, Forestdale, MA","151 Route 130, Forestdale, MA","255 Cotuit Rd, Sandwich, MA","449 Route 130, Sandwich, MA"],"s":[
@@ -286,14 +287,14 @@ const migF=f=>{const o={};for(const k in f){const n=k in MIG?MIG[k]:+k;if(n&&NAM
 const KEY='giantHunt2026';
 let st={f:{},b:0};
 try{const cur=localStorage.getItem(KEY);if(cur)Object.assign(st,JSON.parse(cur));else{const old=JSON.parse(localStorage.getItem('giantHunt')||'{}');Object.assign(st,old);st.f=migF(old.f||{})}}catch(e){}
-st={f:st.f||{},b:st.b||0,gv:!!st.gv};
+st={f:st.f||{},b:st.b||0,gv:!!st.gv,lt:!!st.lt};
 for(const k in st.f)if(!NAME[k])delete st.f[k];
 try{localStorage.setItem(KEY,JSON.stringify(st));localStorage.removeItem('giantHunt')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}sync()};
 function calc(){const n=Object.keys(st.f).length;const legDone=LEGS.map((l,i)=>ALL.filter(g=>g.leg===i).every(g=>st.f[g.n]));
  const owl=Object.values(st.f).some(t=>{const h=new Date(t).getHours();return h>=20||h<4});
  const s={f:st.f,n,b:st.b,legDone,owl};const nb=BADGES.filter(b=>b.ok(s)).length;
- const pts=n*10+legDone.filter(Boolean).length*150+st.b*5+(n>=TOTAL?250:0)+(st.gv?25:0);return {...s,nb,pts}}
+ const pts=n*10+legDone.filter(Boolean).length*150+st.b*5+(n>=TOTAL?250:0)+(st.gv?25:0)+(st.lt?25:0);return {...s,nb,pts}}
 function legUrl(i){const a=LEGS[i].a.slice();
  const q=new URLSearchParams({api:'1',travelmode:'driving'});if(i>0)q.set('origin',a.shift());q.set('destination',a.pop());if(a.length)q.set('waypoints',a.join('|'));
  return 'https://www.google.com/maps/dir/?'+q.toString()}
@@ -302,20 +303,20 @@ function renderLegs(){const open=[...document.querySelectorAll('details.leg')].m
  const firstOpen=LEGS.findIndex((l,i)=>!ALL.filter(g=>g.leg===i).every(g=>st.f[g.n]));
  document.getElementById('legs').innerHTML=LEGS.map((l,i)=>{const gs=ALL.filter(g=>g.leg===i),d=gs.filter(g=>st.f[g.n]).length;
   const isOpen=open.length?open[i]:false;
-  return `<details class="leg" ${isOpen?'open':''}><summary>${ring(d,gs.length)}<div class="lg"><h3>Drive ${i+1}: ${esc(l.t)}</h3><span>${gs.length} Giants</span></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="#f2c46b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary><div class="legb"><a class="go" href="${esc(legUrl(i))}" target="_blank" rel="noopener">Open Drive ${i+1} in Google Maps</a>${l.s.map(s=>`<div class="stop">${stopHead(s)}<div class="gs">${s.g.map(g=>`<button class="g ${st.f[g[0]]?'on':''}" data-n="${g[0]}" aria-pressed="${!!st.f[g[0]]}"><small>#${g[0]}</small>${esc(g[1])}</button>`).join('')}${s.x?`<button class="g gvb ${st.gv?'on':''}" data-gv="1" aria-pressed="${!!st.gv}"><small>Bonus</small>Gibbsville at Kayla's</button>`:''}</div></div>`).join('')}</div></details>`}).join('')}
+  return `<details class="leg" ${isOpen?'open':''}><summary>${ring(d,gs.length)}<div class="lg"><h3>Drive ${i+1}: ${esc(l.t)}</h3><span>${gs.length} Giants</span></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 9l6 6 6-6" fill="none" stroke="#f2c46b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary><div class="legb"><a class="go" href="${esc(legUrl(i))}" target="_blank" rel="noopener">Open Drive ${i+1} in Google Maps</a>${l.s.map(s=>`<div class="stop">${stopHead(s)}<div class="gs">${s.g.map(g=>`<button class="g ${st.f[g[0]]?'on':''}" data-n="${g[0]}" aria-pressed="${!!st.f[g[0]]}"><small>#${g[0]}</small>${esc(g[1])}</button>`).join('')}${s.x?`<button class="g gvb ${st.gv?'on':''}" data-gv="1" aria-pressed="${!!st.gv}"><small>Bonus</small>Gibbsville at Kayla's</button>`:''}${s.y?`<button class="g gvb ${st.lt?'on':''}" data-lt="1" aria-pressed="${!!st.lt}"><small>Bonus</small>The Littlest Christmas Tree</button>`:''}</div></div>`).join('')}</div></details>`}).join('')}
 function drawString(){const svg=document.getElementById('str'),W=svg.clientWidth||600,H=170;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const rows=W<520?4:2,per=Math.ceil(TOTAL/rows),cols=['#c8424b','#f2c46b','#8fc9b8','#9cc7d6','#f4efe4'];let o='';
  const rh=H/rows;for(let r=0;r<rows;r++){const y0=rh*r+10;let p=`M0 ${y0}`;for(let k=0;k<=per;k++){const x=k*W/per;p+=` Q${x+W/per/2} ${y0+rh*0.42} ${x+W/per} ${y0}`}o+=`<path d="${p}" fill="none" stroke="#4a5d6b" stroke-width="1.5"/>`}
  ALL.forEach((g,i)=>{const r=Math.floor(i/per),k=i%per,x=(k+.5)*W/per,y=rh*r+10+rh*0.21+2,on=st.f[g.n],c=cols[i%5];
   o+=`<g>${on?`<circle cx="${x}" cy="${y+9}" r="13" fill="${c}" opacity=".28"/>`:''}<rect x="${x-2.5}" y="${y-2}" width="5" height="5" fill="#6b7d89"/><ellipse cx="${x}" cy="${y+9}" rx="5.5" ry="8" fill="${on?c:'#2a3c4a'}" stroke="${on?c:'#3d5263'}"><title>#${g.n} ${esc(g.name)}${on?' (found)':''}</title></ellipse></g>`});svg.innerHTML=o}
-function renderTop(){const s=calc();document.getElementById('nF').textContent=s.n;document.getElementById('nP').textContent=s.pts;document.getElementById('nB').textContent=s.nb;document.getElementById('bn').textContent=st.b*5;const gb=document.getElementById('gvBtn');gb.textContent=st.gv?'Visited ✓':'We Visited';gb.setAttribute('aria-pressed',st.gv);
+function renderTop(){const s=calc();document.getElementById('nF').textContent=s.n;document.getElementById('nP').textContent=s.pts;document.getElementById('nB').textContent=s.nb;document.getElementById('bn').textContent=st.b*5;const gb=document.getElementById('gvBtn');gb.textContent=st.gv?'Visited ✓':'We Visited';gb.setAttribute('aria-pressed',st.gv);const lb=document.getElementById('ltBtn');lb.textContent=st.lt?'Seen ✓':'We Saw It';lb.setAttribute('aria-pressed',st.lt);
  let ri=0;RANKS.forEach((r,i)=>{if(s.n>=r[0])ri=i});document.getElementById('rk').textContent=RANKS[ri][1];
  const nx=RANKS[ri+1];document.getElementById('nx').textContent=nx?`${nx[0]-s.n} more Giant${nx[0]-s.n===1?'':'s'} to become ${nx[1]}`:'You found every Giant on the route. Legendary.';
  document.getElementById('br').style.width=(s.n/TOTAL*100)+'%';
  document.getElementById('bds').innerHTML=BADGES.map(b=>`<div class="bd ${b.ok(s)?'on':''}"><svg viewBox="0 0 36 36" fill="${b.ok(s)?'#f2c46b':'#6b7d89'}">${ICON[b.i]}</svg><b>${esc(b.t)}</b><span>${esc(b.d)}</span></div>`).join('');drawString();return s}
 function render(){renderTop();renderLegs()}
 let tt;const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
-document.getElementById('legs').addEventListener('click',e=>{const b=e.target.closest('.g');if(!b)return;if(b.dataset.gv){st.gv=!st.gv;save();render();if(st.gv)toast('+25 · Gibbsville at Kayla\'s');return}const n=+b.dataset.n;const before=calc();
+document.getElementById('legs').addEventListener('click',e=>{const b=e.target.closest('.g');if(!b)return;if(b.dataset.lt){st.lt=!st.lt;save();render();if(st.lt)toast('+25 · The Littlest Christmas Tree');return}if(b.dataset.gv){st.gv=!st.gv;save();render();if(st.gv)toast('+25 · Gibbsville at Kayla\'s');return}const n=+b.dataset.n;const before=calc();
  if(st.f[n]){delete st.f[n]}else{st.f[n]=Date.now()}save();
  const after=calc();b.classList.toggle('on',!!st.f[n]);b.setAttribute('aria-pressed',!!st.f[n]);
  const ld=after.legDone.findIndex((d,i)=>d&&!before.legDone[i]);
@@ -323,9 +324,10 @@ document.getElementById('legs').addEventListener('click',e=>{const b=e.target.cl
  renderTop();const d=b.closest('details');const i=[...document.querySelectorAll('details.leg')].indexOf(d);d.querySelector('.ring').outerHTML=ring(ALL.filter(g=>g.leg===i&&st.f[g.n]).length,ALL.filter(g=>g.leg===i).length)});
 document.getElementById('bAdd').addEventListener('click',()=>{if(st.b>=5){toast('Bonus maxed out at 5 sightings');return}st.b++;save();renderTop();toast('+5 bonus sighting')});
 let armed=0;const rs=document.getElementById('rs');rs.addEventListener('click',()=>{if(!armed){armed=1;rs.textContent='Tap again to erase everything';setTimeout(()=>{armed=0;rs.textContent='Reset My Progress'},4000);return}
- armed=0;rs.textContent='Reset My Progress';st.f={};st.b=0;st.gv=false;save();render();toast('Progress reset')});
+ armed=0;rs.textContent='Reset My Progress';st.f={};st.b=0;st.gv=false;st.lt=false;save();render();toast('Progress reset')});
 new ResizeObserver(drawString).observe(document.getElementById('str'));
 
+document.getElementById('ltBtn').addEventListener('click',()=>{st.lt=!st.lt;save();render();if(st.lt)toast('+25 · The Littlest Christmas Tree')});
 document.getElementById('gvBtn').addEventListener('click',()=>{st.gv=!st.gv;save();render();if(st.gv)toast('+25 · Gibbsville at Kayla\'s')});
 const MYMAPS='';
 if(MYMAPS.startsWith('https://')){document.getElementById('fullmap').hidden=false;document.getElementById('fullA').href=MYMAPS}
