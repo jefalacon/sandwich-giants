@@ -191,7 +191,7 @@ details[open] .chev{transform:rotate(180deg)}
 #gvBtn[aria-pressed="true"]{background:var(--grn);color:#08210f}
 </style>
 <section><div class="w"><h2>Bonus sightings</h2>
-<div class="bonus"><p>About two dozen Giants marked as private residences aren't on the route; they're listed only on the Chamber of Commerce's official map. Spot one? Log it for 5 points (up to 25). View them from the road only.</p><div style="display:flex;gap:10px;align-items:center"><b id="bn" style="font:800 28px Fraunces,serif">0</b><button class="pl" id="bAdd">+ I spotted one</button></div></div>
+<div class="bonus"><p>About two dozen Giants marked as private residences aren't on the route; they're listed only on the Chamber of Commerce's official map. Spot one? Log it for 5 points (up to 25). View them from the road only.</p><div style="display:flex;gap:10px;align-items:center"><b id="bn" style="font:800 28px Fraunces,serif">0</b><span class="mute" style="font-size:14px">pts</span><button class="pl" id="bAdd">+ I spotted one</button></div></div>
 <div class="bonus" style="margin-top:10px"><p><b>Gibbsville at Kayla's</b> · not a Giant, but a great light display. A family yard has turned into its own Christmas village here for over 50 years, at 339 Route 6A across from the end of Quaker Meetinghouse Rd. It's free to walk through, and the family collects canned goods for the Sandwich Food Pantry. Worth 25 points. <a href="https://www.google.com/maps/search/?api=1&amp;query=339+Route+6A%2C+East+Sandwich%2C+MA" target="_blank" rel="noopener" style="color:var(--gold)">Map</a></p><button class="pl" id="gvBtn" aria-pressed="false">We visited</button></div>
 </div></section>
 
@@ -292,7 +292,7 @@ function drawString(){const svg=document.getElementById('str'),W=svg.clientWidth
  const rh=H/rows;for(let r=0;r<rows;r++){const y0=rh*r+10;let p=`M0 ${y0}`;for(let k=0;k<=per;k++){const x=k*W/per;p+=` Q${x+W/per/2} ${y0+rh*0.42} ${x+W/per} ${y0}`}o+=`<path d="${p}" fill="none" stroke="#3a516f" stroke-width="1.5"/>`}
  ALL.forEach((g,i)=>{const r=Math.floor(i/per),k=i%per,x=(k+.5)*W/per,y=rh*r+10+rh*0.21+2,on=st.f[g.n],c=cols[i%5];
   o+=`<g>${on?`<circle cx="${x}" cy="${y+9}" r="13" fill="${c}" opacity=".28"/>`:''}<rect x="${x-2.5}" y="${y-2}" width="5" height="5" fill="#5b6e88"/><ellipse cx="${x}" cy="${y+9}" rx="5.5" ry="8" fill="${on?c:'#1b3354'}" stroke="${on?c:'#33507a'}"><title>#${g.n} ${esc(g.name)}${on?' (found)':''}</title></ellipse></g>`});svg.innerHTML=o}
-function renderTop(){const s=calc();document.getElementById('nF').textContent=s.n;document.getElementById('nP').textContent=s.pts;document.getElementById('nB').textContent=s.nb;document.getElementById('bn').textContent=st.b;const gb=document.getElementById('gvBtn');gb.textContent=st.gv?'Visited ✓':'We visited';gb.setAttribute('aria-pressed',st.gv);
+function renderTop(){const s=calc();document.getElementById('nF').textContent=s.n;document.getElementById('nP').textContent=s.pts;document.getElementById('nB').textContent=s.nb;document.getElementById('bn').textContent=st.b*5;const gb=document.getElementById('gvBtn');gb.textContent=st.gv?'Visited ✓':'We visited';gb.setAttribute('aria-pressed',st.gv);
  let ri=0;RANKS.forEach((r,i)=>{if(s.n>=r[0])ri=i});document.getElementById('rk').textContent=RANKS[ri][1];
  const nx=RANKS[ri+1];document.getElementById('nx').textContent=nx?`${nx[0]-s.n} more Giant${nx[0]-s.n===1?'':'s'} to become ${nx[1]}`:'You found every Giant on the route. Legendary.';
  document.getElementById('br').style.width=(s.n/TOTAL*100)+'%';
